@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dental AI Dataset Atlas</title>
+  <script>
+    (function () {
+      var path = location.pathname + location.search + location.hash;
+      sessionStorage.setItem("atlas-redirect", path);
+      var base = "/";
+      var marker = "/dental_datasets_itu";
+      var i = location.pathname.indexOf(marker);
+      if (i >= 0) base = location.pathname.slice(0, i + marker.length) + "/";
+      else {
+        var parts = location.pathname.split("/").filter(Boolean);
+        if (parts.length && !/\./.test(parts[parts.length - 1])) parts.pop();
+        base = "/" + parts.join("/") + (parts.length ? "/" : "");
+        if (location.pathname.indexOf("/dataset/") >= 0 || location.pathname.indexOf("/country/") >= 0) {
+          base = location.pathname.split(/\/(dataset|country|methods|downloads|cite|compare)/)[0] + "/";
+        }
+      }
+      location.replace(base);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to the atlas… <a href="./">Continue</a></p>
+</body>
+</html>

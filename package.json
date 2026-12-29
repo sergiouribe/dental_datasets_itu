@@ -1,0 +1,10 @@
+{
+  "name": "dental-datasets-atlas",
+  "private": true,
+  "description": "Public atlas of dental AI imaging datasets, parsed from AI_Dental_Datasets_List.md",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "parse": "node scripts/build-catalogue.js",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
