@@ -8,8 +8,8 @@ const markdown = fs.readFileSync(path.join(__dirname, "..", "AI_Dental_Datasets_
 const catalogue = parser.parseCatalogue(markdown);
 
 test("parses TABLE and LIST sections", () => {
-  assert.equal(catalogue.tableRowCount, 54);
-  assert.equal(catalogue.listEntryCount, 52);
+  assert.equal(catalogue.tableRowCount, 53);
+  assert.equal(catalogue.listEntryCount, 53);
 });
 
 test("reconciles to a deduplicated catalogue and keeps table-only rows", () => {
@@ -45,24 +45,25 @@ test("prefers original image counts over augmented counts", () => {
   assert.equal(ap.imageCount, 3926);
 });
 
-test("does not invent counts when only resolution is recorded", () => {
+test("records sourced image counts and leaves an unstated count unknown", () => {
   const dentex = catalogue.datasets.find((d) => /dentex/i.test(d.name));
-  assert.equal(dentex.imageCount, null);
+  assert.equal(dentex.imageCount, 2332);
+  const orchid = catalogue.datasets.find((d) => /orchid/i.test(d.name));
+  assert.equal(orchid.imageCount, null);
 });
 
 test("reads list-only numeric fields such as uploaded counts and patches", () => {
   const dual = catalogue.datasets.find((d) => /dual-labell?ed/i.test(d.name + d.listName));
   assert.equal(dual.imageCount, 500);
   const orchid = catalogue.datasets.find((d) => /orchid/i.test(d.name));
-  assert.equal(orchid.imageCount, 300000);
-  assert.equal(orchid.imageUnit, "patches");
+  assert.equal(orchid.imageCount, null);
 });
 
 test("treats an article licence as distinct from the dataset licence", () => {
   const film = catalogue.datasets.find((d) => /dentfilm/i.test(d.name));
-  assert.equal(film.licenseFamily, "Unspecified");
+  assert.equal(film.licenseFamily, "CC BY");
   const mdopg = catalogue.datasets.find((d) => /md-opg/i.test(d.name + d.tableName));
-  assert.equal(mdopg.licenseFamily, "Unspecified");
+  assert.equal(mdopg.licenseFamily, "CC BY");
   const code = catalogue.datasets.find((d) => /comprehensive oral mucosa/i.test(d.name));
   assert.equal(code.licenseFamily, "CC BY");
 });
@@ -144,8 +145,8 @@ test("Dual-Labeled is not treated as a data-use agreement", () => {
 test("paper licences are not copied onto GingivitisSeg or DOLCHID", () => {
   const ging = catalogue.datasets.find((d) => /gingivitisseg/i.test(d.name));
   const dol = catalogue.datasets.find((d) => /dolchid/i.test(d.name));
-  assert.equal(ging.licenseFamily, "Open / public (license unspecified)");
-  assert.equal(dol.licenseFamily, "Creative Commons (version unspecified)");
+  assert.equal(ging.licenseFamily, "CC BY");
+  assert.equal(dol.licenseFamily, "CC BY");
 });
 
 test("dataset links prefer the recorded repository over a publication DOI", () => {
@@ -157,9 +158,13 @@ test("dataset links prefer the recorded repository over a publication DOI", () =
   assert.match(prep.url, /27kp5jg4c3/);
 });
 
-test("placeholder dataset URLs are not published as source links", () => {
+test("repaired dataset URLs are published as source links", () => {
   const vid = catalogue.datasets.find((d) => /vident/i.test(d.name));
-  assert.equal(vid.url, "");
+  const orchid = catalogue.datasets.find((d) => /orchid/i.test(d.name));
+  const dual = catalogue.datasets.find((d) => /dual-labell?ed/i.test(d.name));
+  assert.match(vid.url, /mostwiedzy\.pl/);
+  assert.match(orchid.url, /zenodo\.org\/records\/12636426/);
+  assert.match(dual.url, /zwbzwb12341234\/a-dual-labeled-dataset/);
 });
 
 test("incidental anatomy words do not create a surgery area", () => {

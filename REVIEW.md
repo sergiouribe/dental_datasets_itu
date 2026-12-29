@@ -1,57 +1,43 @@
 # Owner review list
 
-This note lists source ambiguities and conflicts. The Markdown catalogue was left unchanged. Parser mistakes found after the first atlas release are not listed here; they were corrected in the follow-up pull request.
+This note lists what is still unresolved after the curation pass. Filled and corrected values, with source URLs, are in [CURATION_LOG.md](CURATION_LOG.md).
 
 ## Catalogue shape
 
-- TABLE has 54 rows, including a repeated COLLECT row. LIST has 52 entries, including a repeated COLLECT entry.
-- After matching and deduplication the atlas holds **53 datasets**.
-- TABLE-only: COde (Casangels) and the multi-physician Figshare clinical dataset. Both are kept.
-- Dual-labeled dataset: TABLE and LIST use different names, and both recorded URLs are placeholders rather than working links.
+- TABLE has 53 rows and LIST has 53 entries. The duplicate COLLECT row and the shorter duplicate LIST entry were removed.
+- The atlas holds **53 datasets**.
+- COde and the multi-physician dataset now have LIST entries as well as TABLE rows.
+- CODE and COde remain separate datasets.
 
-## Conflicts between TABLE and LIST
+## Counts that still need a source
 
-- Multimodal Dental Dataset (2024): TABLE records 8 panoramic images and 329 CBCT plus 16,203 periapical images. LIST records 1 panoramic image, 329 CBCT images, and 16,203 periapical radiographs. The card uses the richer LIST text, so the summed count uses 1 panoramic image. Please confirm the panoramic count.
-- Several early TABLE links are labels, not URLs. LIST usually supplies the working URL.
-- Bitewing LIST notes include sentences that appear to belong to the histopathology oral-cancer entry. Clinical-area tags follow the recorded text, including those notes.
-- Year, licence, and image-text wording differ for many later records because LIST is more detailed. The card keeps the richer wording and does not invent a third value.
-- DOLCHID year text says the article was published in 2026 and the authors’ repository cites the dataset as 2025. The atlas uses the first year it can read from the richer LIST text.
-
-## Image counts
-
-- The 16 datasets from the 2024 study mostly record resolution only. Their image counts stay unknown. Counts from the paper were not copied in.
-- COLLECT: 40 baseline images and 600 images including counterfactuals. The atlas uses 40 baseline images.
-- DentFilm: 630 photographs are recorded, with conflicting statements about which stages were released.
-- AIRC-LABDEN: 10,450 images are recorded, but augmentation is also described, so the original-image count needs checking.
-- AlphaDent: LIST records 1,320 high-resolution images and also 135 test images with withheld labels. It is unclear whether the 135 are included in the 1,320.
-- Preclinical tooth preparations: 3,849 separate-view images and 1,283 composites. The atlas counts the separate views and does not add the composites.
-- Romania panoramic dataset: 1,628 training images and a separate external validation set of 180 radiographs. The atlas uses 1,628 and does not add the 180.
-- ORCHID is counted in patches, Vident-real in frames, DOLCHID in cases, and ACTA-DIRECT in teeth. These units are not the same as photographs.
-- The multi-physician dataset records 463 adult cases and 443 paired panoramic radiographs. The atlas uses 443 radiographs.
+- ORCHID: the paper describes 512 x 512 patches from 150 patients. The retrieved paper text does not state a total patch count, so the count stays unknown. The previous 300,000 figure and 300 x 300 size were not supported by that text.
+- Dual-labeled dataset: Kaggle says 500 images and labels are uploaded, and that the described set contains 2,000 radiographs. The atlas uses the uploaded count of 500. The remaining files are described as available from the author.
+- PhysioNet multimodal records include periapical radiographs that the repository says were generated from CBCT. The atlas sums the repository's CBCT, panoramic, and generated periapical counts.
+- COLLECT still has 40 baseline images and 600 images including counterfactuals. The atlas uses 40 baseline images.
+- Romania still uses 1,628 training images and does not add the separate 180-image validation set.
+- The multi-physician record still uses 443 paired panoramic radiographs rather than 463 cases.
+- ORCHID, Vident-real, DOLCHID, and ACTA-DIRECT are counted in patches, frames, cases, and teeth. Those units are not photographs.
 
 ## Countries
 
-- TK_Tooth_Number_Code, the dual-labeled dataset, and ORAL CANCER DATASET (zaidpy) have no usable country. The Kaggle oral-cancer record does not document provenance, and the uploader name was not used to infer a country.
-- DentUnity names the UAE as the authors’ location and says the upstream clinical sources are undocumented.
-- Pulp Exposure and 3DTeethSeg are multi-country. Each country page lists the dataset in full. Global totals count it once. Image maps add the full count to each listed country because the Markdown does not split images by country.
+- TK_Tooth_Number_Code and ORAL CANCER DATASET (zaidpy) still have no usable country. Uploader names were not used.
+- DentUnity names the UAE as the authors' location and says the upstream clinical sources are undocumented.
+- Pulp Exposure and 3DTeethSeg remain multi-country.
 
-## Licences
+## Licences and access
 
-- DentFilm, the preclinical preparation set, and AIRC-LABDEN say the dataset licence needs repository verification. Article licences were not copied onto the datasets.
-- MD-OPG says the publication licence should not be treated as the dataset licence.
-- DOLCHID reports CC BY in Figshare metadata, with the exact version unverified.
-- GingivitisSeg is described as publicly released; the CC BY-NC-SA label belongs to the paper or preprint.
-- The multi-physician record says CC BY 4.0 was verified for Figshare v2, and that the v3 licence was not inspected.
-- Romania’s CC BY 4.0 record also has a non-commercial database agreement.
-- CODE (oral mucosa) records CC BY 4.0 for dataset version 5.0. The article’s CC BY-NC label is not used as the dataset licence.
-- Several older records say only “Creative Commons” or “Open access”. Those stay in unspecified families.
+- Dual-labeled dataset: Kaggle reports the licence as Unknown.
+- CL Detection, Panoramic-Caries-Segmentation, TK_Tooth_Number_Code, tooth-marked-tongue, Tufts, and v7labs still have no dataset licence in the 2024 study extraction, and no later repository licence was confirmed in this pass.
+- Multi-physician Figshare version 3 returned an empty licence field. The earlier note that CC BY 4.0 was verified for version 2 was kept.
+- BRAR, CODE oral mucosa, ToothPix, PRAD-10K, AKUDENTAL, ACTA-DIRECT, and the multi-center panoramic set keep their existing licence wording because a clearer repository licence was not retrieved.
+- Romania's CC BY 4.0 record still includes a non-commercial database agreement.
+- CTooth files are released under a data-use agreement even though the Kaggle page states CC BY-NC 4.0.
 
 ## Links and names
 
-- Vident-real’s recorded dataset URL is not a usable web address. The DOI link in the Markdown is also malformed (`http://10.34808/vjnh-9c35`).
-- ORCHID’s recorded dataset URL is a label, and the only DOI is the publication DOI.
-- Dental Periapical X-ray Dataset and IPCTI record a Mendeley URL that stops at `/datasets` or `/datasets/`.
-- CODE and COde are different datasets and must not be merged.
-- Some TABLE DOIs are publication DOIs rather than dataset DOIs.
+- Some TABLE DOIs remain publication DOIs where no dataset DOI was confirmed.
+- The multi-physician archive and file extensions were not inspected.
+- Vident-real annotators remain unstated on the repository record used here.
 
 Please correct the Markdown where a value is wrong. The atlas will pick up the change on the next page load after GitHub Pages republishes `main`.

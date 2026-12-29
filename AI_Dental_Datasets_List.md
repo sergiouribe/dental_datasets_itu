@@ -7,58 +7,57 @@ This repository serves as a centralized database of datasets for artificial inte
 
 | Dataset Name | Database | Dataset URL | Year | Country | DOI | Source of Data Acquisition | Reason for Image Acquisition | Imaging Modality | Equipment Detail | License Type | Annotators | Annotation Type | Files Formats | Images and Resolutions | Example of File Names |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DENTEX Panoramic Dataset | Zenodo | [DENTEX Panoramic](DENTEX Panoramic) | 2023 | Switzerland | 10.48550/arXiv.2305.19112, 10.48550/arXiv.2303.06500 | Dental clinics | Dental diagnosis | Panoramic radiographs | VistaPano S X-ray unit (Durr Dental, Germany) | No License Specified | Not specified | Label | PNG | Panoramic images, 2048x989 to 2950x1330 | train_30.png, val_12.png |
-| CTooth Dataset | arXiv | [CTooth Dataset](CTooth Dataset) | 2022 | China | 10.1007/978-3-031-17027-0_7 | Dental clinics | Dental diagnosis, research | Cone Beam Computed Tomography (CBCT) | Op300, Instrumentarium, Finland | CC BY-NC 4.0 | Yes | Label | DICOM (.dcm) | DICOM standard, raw images | *.dcm |
-| Panoramic Dental X-rays With Segmented Mandibles | Mendeley | [Panoramic Dental X-rays With Segmented Mandibles](Panoramic Dental X-rays With Segmented Mandibles) | 2020 | Iran | 10.1117/1.JMI.2.4.044003 | Dental clinics | Dental diagnosis, research | Panoramic radiographs | Soredex CranexD digital panoramic x-ray unit | CC BY-NC 3.0 | 2 | Pixel-level | PNG | Panoramic images, 2048x989 to 2950x1330, Cropped | 1.png, 85.png, etc. |
-| Dental Radiography | Kaggle | [Dental Radiography](Dental Radiography) | 2023 | Iran | N/A | Dental clinic | Dental diagnosis, research | Panoramic radiographs | N/A | CC BY-SA 4.0 | Not specified | Label | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Panoramic images, 256x512 px, Cropped | 0041_jpg.rf.45bc3049f99113cefd018e407df2415f, 0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2, etc. |
-| Panoramic-Caries-Segmentation | GitHub | [Panoramic-Caries-Segmentation](Panoramic-Caries-Segmentation) | 2023 | China | 10.1016/j.neucom.2023.03.069 | Not described | Not described | Panoramic radiographs | N/A | No License Specified | 5 | Pixel-level | PNG | Panoramic images, 1435x2943, Cropped | 1018.png, 1026.png, etc. |
-| TK_Tooth_Number_Code | GitHub | [TK_Tooth_Number_Code](TK_Tooth_Number_Code) | 2022 | N/A | Not described | Not described | Not described | Panoramic radiographs | N/A | No License Specified | Not specified | Label | PNG | Cropped Panoramic images, 250x152, Cropped | 109_upper_0.png, 109_lower_0.png, etc. |
-| CL Detection | Grand-challenge | [CL Detection](CL Detection) | 2023 | Taiwan | N/A | Dental clinics | Benchmarking | Cephalometric radiographs | N/A | No License Specified | Not specified | Pixel-level | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Cephalometric, 2048x1555 and 1804x2148 | N/A |
-| Tufts Panoramic Dataset | PubMed | [Tufts Panoramic Dataset](Tufts Panoramic Dataset) | 2021 | USA | 10.1109/JBHI.2021.3117575 | University Dental School Clinic | Diagnostic Investigation | Panoramic radiographs | OP100 Orthopantomograph (Instrumentarium Imaging/Kavo Kerr) and Plammeca Promax 2D | No License Specified | 2 | Label | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Panoramic images, 840x1615 | 1.JPG, 2.JPG, etc. |
-| 3DTeethSeg22_challenge ToothFairy or Teeth3DS | OSF | [3DTeethSeg22_challenge ToothFairy or Teeth3DS](3DTeethSeg22_challenge ToothFairy or Teeth3DS) | 2022 | France, Belgium | 10.48550/arXiv.2210.06094 | Dental clinics | Dental diagnosis | Intra-oral 3D scans | Primescan, Trios3, iTero Element 2 Plus | CC BY-NC-ND 4.0 | 50 | Pixel-level | DICOM (.dcm) | DICOM standard, raw images | *.dcm |
-| v7labs Panoramic Dental | Google Datasets | [v7labs Panoramic Dental](v7labs Panoramic Dental) | 2023 | USA | N/A | Dental clinics | Dental diagnosis, research | Panoramic radiographs | N/A | No License Specified | No | Pixel-level | PNG | Panoramic images, 1250 x 3122 px | 93.png, 85.png, etc. |
-| tooth-marked-tongue | Kaggle | [tooth-marked-tongue](tooth-marked-tongue) | 2022 | China | 10.3390/diagnostics12102451 | Schools | Dental diagnosis | Intraoral photograph | Canon Eos 700d | No License Specified | 5 | Label | PNG | Photos, 861x755 (Height 861 px, Width: 755 px) | 140826072926_st.png, etc. |
-| Oral Cancer (Lips and Tongue) images | Kaggle | [Oral Cancer (Lips and Tongue) images](Oral Cancer (Lips and Tongue) images) | 2022 | India | N/A | Hospitals | Diagnostic for oral diseases | Intraoral photograph | N/A | Copyright the Authors | Not specified | Label | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Photos, 825 x 1100 px | 324950_1100.jpg, IMG_3506-e1564923599677.jpg, etc. |
-| Pulp Exposure | PubMed | [Pulp Exposure](Pulp Exposure) | 2023 | Saudi Arabia, Spain, Korea | 10.1186/s12903-023-03251-0 | Dental clinics, University Dental School Clinic | Not described | Intraoral radiographs | N/A | No License Specified | 10 | Box | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Periapical, 1402 x 1876 | Test Dataset 22.jpg, Test Dataset 17.jpg etc. |
-| Panoramic-Paraguay | Zenodo | [Panoramic-Paraguay](Panoramic-Paraguay) | 2021 | Paraguay | 10.3390/s21093110 | University Dental School Clinic | Not described | Panoramic radiographs | N/A | No License Specified | 60 | N/A | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Panoramic images, 1024 x 2041 px | 104.jpg, 133.jpg, etc. |
-| Panoramic Dental Xray Dataset | Mendeley | [Panoramic Dental Xray Dataset](Panoramic Dental Xray Dataset) | 2023 | Tunisia | 10.1007/s11042-023-17568-z | Dental clinics | Dental diagnosis, research | Panoramic radiographs | N/A | CC BY 4.0 | 2 | Pixel-level | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | Panoramic images, 1464 x 2964 px | 18.jpg, 22.jpg, etc. |
-| PhysioNet Multimodal | Google Datasets | [PhysioNet Multimodal Dental Dataset](PhysioNet Multimodal Dental Dataset) | 2022 | China | 10.13026/s5z3-2766 | Dental clinics | Dental diagnosis, research | Cone Beam Computed Tomography (CBCT), Panoramic radiographs | PhysioNet | PhysioNet Restricted Health Data License 1.5.0 | 56 | Box | DICOM (.dcm) | DICOM standard, raw images | Folder name: 0006_0, 0008_0, etc. Slices: Slice_0000.dcm, Slice_0001.dcm, etc. |
-| A dual-labeled dataset for automatic teeth segmentation, numbering, and state assessment | Kaggle | [A dual-labeled dataset](A dual-labeled dataset) | 2023 | Unknown | N/A | Dental clinics | Dental diagnosis, research | Panoramic radiographs | N/A | Unknown | Yes | Label | PNG | Panoramic images, varying file sizes from 374 KB to 3.44 MB | 2005.png, 2006.png, etc. |
-| ORCHID: Oral Cancer Histology Image Database | medRxiv | [ORCHID](ORCHID) | 2024 | India | 10.1038/s41597-024-03836-6 | Hospitals, Research Institutes | Oral cancer and precancer diagnosis | Histopathology | Bright field microscopy (1000X effective magnification) | Unknown | Yes | Patch-level | PNG | 300x300 pixel patches from 100X objective images | ORCHID_InstituteID_SampleID_ImageID_PatchID.png |
-| Vident-real: An Intra-Oral Video Dataset for Multi-Task Learning | Gdańsk University of Technology | [Vident-real.zip](http://Vident-real.zip) | 2024 | Poland | [10.34808/vjnh-9c35](http://10.34808/vjnh-9c35) | Medical University of Gdańsk | Conservative dental treatments | Intra-oral video recordings | Tiny micro-camera attached to dental handpieces | CC BY-NC 4.0 | N/A | Pseudo-labels (enhanced frame, segmented teeth, homography between frames) | JPEG (debayerized from RAW 10-bit images) | 800x800 pixels, 70,000 frames across 100 video sequences | vid001_frame001.jpg, vid002_frame001.jpg, etc. |
+| DENTEX Panoramic Dataset | Zenodo | [DENTEX Panoramic](https://zenodo.org/records/7812323) | 2023 | Switzerland | 10.5281/zenodo.7812323 (dataset); 10.48550/arXiv.2305.19112, 10.48550/arXiv.2303.06500 | Dental clinics | Dental diagnosis | Panoramic radiographs | VistaPano S X-ray unit (Durr Dental, Germany) | CC BY 4.0 | Not specified | Label | PNG | 2,332 panoramic images, 2048x989 to 2950x1330 | train_30.png, val_12.png |
+| CTooth Dataset | arXiv | [CTooth Dataset](https://www.kaggle.com/datasets/weiweicui/ctooth-dataset) | 2022 | China | 10.1007/978-3-031-17027-0_7 | Dental clinics | Dental diagnosis, research | Cone Beam Computed Tomography (CBCT) | Op300, Instrumentarium, Finland | CC BY-NC 4.0 | Yes | Label | DICOM (.dcm) | 168 images (CBCT volumes): 22 fully annotated and 146 unlabeled; DICOM | *.dcm |
+| Panoramic Dental X-rays With Segmented Mandibles | Mendeley | [Panoramic Dental X-rays With Segmented Mandibles](https://data.mendeley.com/datasets/hxt48yk462/2) | 2020 | Iran | 10.17632/hxt48yk462.2 (dataset); 10.1117/1.JMI.2.4.044003 | Noor Medical Imaging Center, Qom | Dental diagnosis, research | Panoramic radiographs | Soredex CranexD digital panoramic x-ray unit | CC BY-NC 3.0 | 2 | Pixel-level | PNG | 232 panoramic images from 116 patients; 2048x989 to 2950x1330, Cropped | 1.png, 85.png, etc. |
+| Dental Radiography | Kaggle | [Dental Radiography](https://www.kaggle.com/datasets/imtkaggleteam/dental-radiography) | 2023 | Iran | N/A | Dental clinic | Dental diagnosis, research | Panoramic radiographs | N/A | CC BY-SA 4.0 | Not specified | Label | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | 1,269 images, JPEG, 256x512 px, Cropped | 0041_jpg.rf.45bc3049f99113cefd018e407df2415f, 0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2, etc. |
+| Panoramic-Caries-Segmentation | GitHub | [Panoramic-Caries-Segmentation](https://github.com/Zzz512/MLUA) | 2023 | China | 10.1016/j.neucom.2023.03.069 | Not described | Not described | Panoramic radiographs | N/A | No License Specified | 5 | Pixel-level | PNG | 75 panoramic images, 1435x2943, Cropped | 1018.png, 1026.png, etc. |
+| TK_Tooth_Number_Code | GitHub | [TK_Tooth_Number_Code](https://github.com/tanjidakabir/TK_Tooth_Number_Code) | 2022 | N/A | Not described | Not described | Not described | Panoramic radiographs | N/A | No License Specified | Not specified | Label | PNG | 188 images, cropped, 250x152 | 109_upper_0.png, 109_lower_0.png, etc. |
+| CL Detection | Grand-challenge | [CL Detection](https://cl-detection2023.grand-challenge.org/) | 2023 | Taiwan | N/A | Dental clinics | Benchmarking | Cephalometric radiographs | N/A | No License Specified | Not specified | Pixel-level | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | 600 images, cephalometric, 2048x1555 and 1804x2148 | N/A |
+| Tufts Panoramic Dataset | PubMed | [Tufts Panoramic Dataset](https://tdd.ece.tufts.edu/) | 2021 | USA | 10.1109/JBHI.2021.3117575 | University Dental School Clinic | Diagnostic Investigation | Panoramic radiographs | OP100 Orthopantomograph (Instrumentarium Imaging/Kavo Kerr) and Plammeca Promax 2D | No License Specified | 2 | Label | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | 1,000 panoramic images, 840x1615 | 1.JPG, 2.JPG, etc. |
+| 3DTeethSeg22_challenge ToothFairy or Teeth3DS | OSF | [3DTeethSeg22_challenge ToothFairy or Teeth3DS](https://osf.io/xctdy/) | 2022 | France, Belgium | 10.48550/arXiv.2210.06094 | Dental clinics | Dental diagnosis | Intra-oral 3D scans | Primescan, Trios3, iTero Element 2 Plus | CC BY-NC-ND 4.0 | Not specified | Pixel-level | DICOM (.dcm) | 1,800 images (intraoral 3D scans) from 900 patients; DICOM | *.dcm |
+| v7labs Panoramic Dental | Google Datasets | [v7labs Panoramic Dental](https://www.v7labs.com/open-datasets/panoramic-dental) | 2023 | USA | N/A | Dental clinics | Dental diagnosis, research | Panoramic radiographs | N/A | No License Specified | No | Pixel-level | PNG | 117 panoramic images, 1250 x 3122 px | 93.png, 85.png, etc. |
+| tooth-marked-tongue | Kaggle | [tooth-marked-tongue](https://www.kaggle.com/datasets/clearhanhui/biyesheji) | 2022 | China | 10.3390/diagnostics12102451 | Schools | Dental diagnosis | Intraoral photograph | Canon Eos 700d | No License Specified | 5 | Label | PNG | 1,250 images, 861x755 (Height 861 px, Width: 755 px) | 140826072926_st.png, etc. |
+| Oral Cancer (Lips and Tongue) images | Kaggle | [Oral Cancer (Lips and Tongue) images](https://www.kaggle.com/datasets/shivam17299/oral-cancer-lips-and-tongue-images) | 2022 | India | N/A | ENT hospitals in Ahmedabad | Diagnostic for oral diseases | Intraoral photograph | Digital camera | Copyright the Authors | Not specified | Label | JPEG and PNG | 131 images, 825 x 1100 px | 324950_1100.jpg, IMG_3506-e1564923599677.jpg, etc. |
+| Pulp Exposure | PubMed | [Pulp Exposure](https://doi.org/10.6084/m9.figshare.23930368.v1) | 2023 | Saudi Arabia, Spain, Korea | 10.6084/m9.figshare.23930368 (dataset file); 10.1186/s12903-023-03251-0 | Dental clinics, University Dental School Clinic | Not described | Intraoral radiographs | N/A | CC BY 4.0 | 10 | Box | JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp) | 50 images, periapical, 1402 x 1876 | Test Dataset 22.jpg, Test Dataset 17.jpg etc. |
+| Panoramic-Paraguay | Zenodo | [Panoramic-Paraguay](https://zenodo.org/records/4457648) | 2021 | Paraguay | 10.5281/zenodo.4457648 (dataset); 10.3390/s21093110 | Departamento de Radiología, Facultad de Odontología, Universidad Nacional de Asunción | Not described | Panoramic radiographs | Owandy I-max Touch | CC BY 4.0 | Not specified | N/A | JPEG | 598 panoramic radiographs, 2041 x 1024 | 104.jpg, 133.jpg, etc. |
+| Panoramic Dental Xray Dataset | Mendeley | [Panoramic Dental Xray Dataset](https://data.mendeley.com/datasets/73n3kz2k4k/3) | 2023 | Tunisia | 10.17632/73n3kz2k4k.3 (dataset); 10.1007/s11042-023-17568-z | Dental clinics | Dental diagnosis, research | Panoramic radiographs | Orthoralix 9200; Dentio III | CC BY 4.0 | 2 | Pixel-level | JPEG | 221 panoramic images: 107 at 2964 x 1464, 60 at 1024 x 512, and 54 at 2888 x 1309 | 18.jpg, 22.jpg, etc. |
+| PhysioNet Multimodal | PhysioNet | [PhysioNet Multimodal Dental Dataset](https://physionet.org/content/multimodal-dental-dataset/1.0.0/) | 2022 | China | 10.13026/s5z3-2766 | Dental clinic, Guilin Medical University | Dental diagnosis, research | Cone Beam Computed Tomography (CBCT), Panoramic radiographs, generated periapical radiographs | CBCT machine with a 2D flat panel detector | PhysioNet Restricted Health Data License 1.5.0 | 13 | Box | DICOM (.dcm), TIFF | 574 CBCT files, 13 panoramic radiographs, and 29,199 periapical radiographs generated from CBCT from 389 patients | Folder name: 0006_0, 0008_0, etc. Slices: Slice_0000.dcm, Slice_0001.dcm, etc. |
+| A dual-labeled dataset for automatic teeth segmentation, numbering, and state assessment | Kaggle | [A dual-labeled dataset](https://www.kaggle.com/datasets/zwbzwb12341234/a-dual-labeled-dataset) | 2023 | China | 10.1186/s12903-024-04984-2 | China-Japan Union Hospital of Jilin University, Wuxi Stomatology Hospital, People's Hospital of Zhengzhou, three dental clinics, and public datasets | Dental diagnosis, research | Panoramic radiographs | Orthophos XG, Planmeca ProMax, and Bondream 1020 for the self-collected subset | Unknown | Five medical workers; a senior doctor reviewed annotations | Polygon labels | PNG, JSON | 500 images currently uploaded. The repository description states a larger set of 2,000 radiographs | 2005.png, 2006.png, etc. |
+| ORCHID: Oral Cancer Histology Image Database | Zenodo | [ORCHID](https://zenodo.org/records/12636426) | 2024 | India | 10.5281/zenodo.12636426 (training set); 10.5281/zenodo.12646943 (validation and test); 10.1038/s41597-024-03836-6 | Hospitals, Research Institutes | Oral cancer and precancer diagnosis | Histopathology | Leedz Microimaging bright field microscopy, 1000X effective magnification | CC BY 4.0 | Yes | Patch-level | PNG | 512x512 pixel patches from 1000X images; total patch count not stated in the retrieved paper text | ORCHID_InstituteID_SampleID_ImageID_PatchID.png |
+| Vident-real: An Intra-Oral Video Dataset for Multi-Task Learning | Gdańsk University of Technology | [Vident-real](https://mostwiedzy.pl/en/open-research-data/vident-real-an-intra-oral-video-dataset-for-multi-task-learning,104032256156938-0) | 2024 | Poland | 10.34808/vjnh-9c35 | Medical University of Gdańsk | Conservative dental treatments | Intra-oral video recordings | Tiny micro-camera attached to dental handpieces | CC BY-NC 4.0 | N/A | Pseudo-labels (enhanced frame, segmented teeth, homography between frames) | JPEG (debayerized from RAW 10-bit images) | 800x800 pixels, 70,000 frames across 100 video sequences | vid001_frame001.jpg, vid002_frame001.jpg, etc. |
 | Multimodal Dental Dataset | PhysioNet | [Dataset Link](https://doi.org/10.13026/h1tt-fc69) | 2024 | China | 10.13026/h1tt-fc69 | Guilin Medical University | Collection of imaging data for machine learning and clinical research | CBCT, Panoramic Radiographs, Periapical Radiographs | Smart3D-X CBCT machine, 2D flat panel detector for panoramic imaging, Portable intraoral X-ray generator | Open Access (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0) | Multiple annotators (13 labeled images) | Tooth annotation | DICOM for CBCT and Panoramic, TIF for Periapical | 329 CBCT images, 8 Panoramic, 16,203 Periapical images | e.g., `0006_0` for patient 0006's first visit |
 | ACTA-DIRECT Dataset | ACTA-DIRECT Dataset | [ACTA-DIRECT Dataset](https://publication.yoda.vu.nl/full/VU01/WK8SQN.html) | 2024 | Netherlands | 10.48338/VU01-UAAHEY | Extracted dental samples | Diagnostic insights for radiographic early-caries with micro-CT | Micro-CT scans and conventional radiographs |  | Open - freely retrievable | Three different experts for conventional annotations | Initial proximal caries lesion annotations |  | 179 extracted molar and premolar teeth |  |
-| Orthopantomogram teeth segmentation and numbering dataset | Zenodo | [Dataset Link](https://zenodo.org/records/10538750?token=eyJhbGciOiJIUzUxMiJ9...) | 2024 | Pakistan | 10.5281/zenodo.10538750 | Aga Khan University Hospital | Developing AI models for dental diagnostics | Orthopantomogram (OPG) | Orthophos XG 3-D (Dentsply Sirona GmbH) operated at 60–90 kV and 3–16 mA | Creative Commons License | Specialist dentists | Instance segmentation | JSON format for annotations; PNG for images | 250 images of permanent dentition, 2440 × 1292 pixels | OPG_001.png, OPG_002.png, ... |
+| Orthopantomogram teeth segmentation and numbering dataset | Zenodo | [Dataset Link](https://zenodo.org/records/10538750) | 2024 | Pakistan | 10.5281/zenodo.10538750 | Aga Khan University Hospital | Developing AI models for dental diagnostics | Orthopantomogram (OPG) | Orthophos XG 3-D (Dentsply Sirona GmbH) operated at 60–90 kV and 3–16 mA | CC BY 4.0 | Specialist dentists | Instance segmentation | JSON format for annotations; PNG for images | 250 images of permanent dentition, 2440 × 1292 pixels | OPG_001.png, OPG_002.png, ... |
 | AlphaDent Dataset | GitHub | [AlphaDent GitHub Repository](https://github.com/ZFTurbo/AlphaDent) | 2025 | Russia | N/A | Sechenov University, AlphaChip LLC, HSE University | Detection and segmentation of dental pathologies | Intraoral DSLR photography | Canon 6D Mark II with Canon 100mm f/2.8L macro IS USM lens | Open License (not specified) | 1 (dentist) | Instance segmentation | JPEG (.jpg), PNG (.png), TXT (.txt) | ~1320 images (>5000x3000 px); 295 patients | p001_F_32_001.jpg, 01_class_5.png, p001_F_32_001.txt |
 | Gingivitis Image Captioning Dataset | Mendeley | [Gingivitis Image Captioning Dataset](https://data.mendeley.com/datasets/3253gj88rr/1) | 2024 | Vietnam | 10.17632/3253gj88rr.1 | Hanoi Medical University | Gingivitis diagnosis, image captioning research | Intraoral photograph | Nikon D810 with Nikon AF-S 105mm F/1.4EED Nano lens, Godox MF12 Macro Flash | CC BY 4.0 | 3 (periodontists with >10 years experience) | Label (MGI scores) and captions | JPEG (.jpg), CSV, TXT | 1,096 high-resolution intraoral images of 12 anterior teeth | 00945.jpg, 00945.txt |
-| Incisor Pulp Chamber Tomographic Images (IPCTI) | Mendeley | [IPCTI Dataset](https://data.mendeley.com/datasets/) | 2025 | Brazil | 10.1016/j.dib.2025.112033 | Universidade Federal de Juiz de Fora | Forensic odontology, dental age estimation | Cone Beam Computed Tomography (CBCT) | Not specified (standardized CBCT protocols) | CC (Creative Commons) | Not specified | Box (bounding box) | Image files | CBCT coronal and sagittal views of upper central incisors, ages 18-60 | Not specified |
-| Dental OPG X-ray Dataset (Six Classes) | Mendeley | [Dental OPG X-ray Dataset](https://data.mendeley.com/datasets/c4hhrkxytw/4) | 2024 | Bangladesh | 10.17632/c4hhrkxytw.4 | Three private dental clinics, Dhaka | Dental disease detection and classification | Panoramic radiographs | Samsung A52 (SM-A525F), 64 megapixels | CC BY-NC 4.0 | 2 (dentists with 16 and 32 years experience) | Box (bounding box) | JPEG (.jpg), JSON | 232 original + 604 augmented panoramic images, 1176 x 603 px | Not specified |
-| Varying Views of Teeth Dataset | Mendeley | [Varying Views of Teeth Dataset](https://data.mendeley.com/datasets/6zsnhrds9t/1) | 2024 | India | 10.1016/j.dib.2024.110772 | Bharati Vidyapeeth University | Dental diagnosis, pediatric dentistry research | Intraoral photograph | Not specified | CC (Creative Commons) | Not specified | Label | Image files | 9,562 images of healthy teeth from children aged 1-14 | Not specified |
-| Dental Periapical X-ray Dataset | Mendeley | [Dental Periapical X-ray Dataset](https://data.mendeley.com/datasets/) | 2024 | Jordan | 10.1016/j.dib.2024.110539 | Jerash Governmental Hospital | Dental periapical disease diagnosis | Intraoral radiographs (periapical) | Not specified | CC BY-NC 4.0 | Not specified | Pixel-level (segmentation) | Image files | 929 high-quality periapical X-ray images | Not specified |
-| Apical Periodontitis Panoramic Dataset | Mendeley | [Apical Periodontitis Dataset](https://data.mendeley.com/datasets/kx52tk2ddj/3) | 2024 | Vietnam | 10.1016/j.dib.2024.110486 | Hanoi Medical University | Apical periodontitis detection and classification | Panoramic radiographs | Not specified | CC BY-NC 4.0 | 3 (experienced dentists) | Label (Periapical Lesions Classification) | JPEG (.jpg) | 3,926 original + 17,004 augmented panoramic radiographs | Not specified |
+| Incisor Pulp Chamber Tomographic Images (IPCTI) | Mendeley | [IPCTI Dataset](https://data.mendeley.com/datasets/bjxgd4nyfg/2) | 2025 | Brazil | 10.17632/bjxgd4nyfg.2 (dataset); 10.1016/j.dib.2025.112033 | Universidade Federal de Juiz de Fora | Forensic odontology, dental age estimation | Cone Beam Computed Tomography (CBCT) | iCat Vision export; scanner model not specified | CC BY 4.0 | Not specified | Box (bounding box) | JPEG (.jpg), CSV, JSON | 2,648 images, CBCT-derived, from 662 patients, ages 18-60 | Not specified |
+| Dental OPG X-ray Dataset (Six Classes) | Mendeley | [Dental OPG X-ray Dataset](https://data.mendeley.com/datasets/c4hhrkxytw/4) | 2024 | Bangladesh | 10.17632/c4hhrkxytw.4 | Three private dental clinics, Dhaka | Dental disease detection and classification | Panoramic radiographs | Samsung A52 (SM-A525F), 64 megapixels | CC BY 4.0 | 2 (dentists with 16 and 32 years experience) | Box (bounding box) | JPEG (.jpg), JSON | 232 original + 604 augmented panoramic images, 1176 x 603 px | Not specified |
+| Varying Views of Teeth Dataset | Mendeley | [Varying Views of Teeth Dataset](https://data.mendeley.com/datasets/6zsnhrds9t/1) | 2024 | India | 10.1016/j.dib.2024.110772 | Bharati Vidyapeeth University | Dental diagnosis, pediatric dentistry research | Intraoral photograph | Not specified | CC BY 4.0 | Not specified | Label | Image files | 9,562 images of healthy teeth from children aged 1-14 | Not specified |
+| Dental Periapical X-ray Dataset | Mendeley | [Dental Periapical X-ray Dataset](https://data.mendeley.com/datasets/8ys8jssm9k/1) | 2024 | Jordan | 10.17632/8ys8jssm9k.1 (dataset); 10.1016/j.dib.2024.110539 | Jerash Governmental Hospital | Dental periapical disease diagnosis | Intraoral radiographs (periapical) | Not specified | CC BY 4.0 | Not specified | Pixel-level (segmentation) | Image files | 929 high-quality periapical X-ray images | Not specified |
+| Apical Periodontitis Panoramic Dataset | Mendeley | [Apical Periodontitis Dataset](https://data.mendeley.com/datasets/kx52tk2ddj/3) | 2024 | Vietnam | 10.17632/kx52tk2ddj.3 (dataset); 10.1016/j.dib.2024.110486 | Hanoi Medical University | Apical periodontitis detection and classification | Panoramic radiographs | Not specified | CC BY 4.0 | 3 (experienced dentists) | Label (Periapical Lesions Classification) | JPEG (.jpg) | 3,926 original + 17,004 augmented panoramic radiographs | Not specified |
 | Histopathological Imaging Database for Oral Cancer | Mendeley | [Histopathological Oral Cancer Dataset](https://data.mendeley.com/datasets/ftmp4cvtmb/2) | 2020 | India | 10.1016/j.dib.2020.105114 | Ayursundra Healthcare, Dr B. Borooah Cancer Institute, Guwahati | Oral squamous cell carcinoma diagnosis | Histopathology (H&E stained slides) | Leica ICC50 HD microscope | CC BY 4.0 | Medical experts | Label | Image files | 1,224 images: 528 at 100x and 696 at 400x magnification, from 230 patients | Not specified |
-| Dental caries in bitewing radiographs | Mendeley | [Dental caries in bitewing radiographs](https://data.mendeley.com/datasets/4fbdxs7s7w/1) | 2023 | Czech Republic | 10.17632/4fbdxs7s7w.1 | Hospital | Caries detection research | Bitewing radiographs | N/A | CC (standard Mendeley) | 8 (5 experienced, 3 less) | Box (bounding boxes) | PNG, COCO JSON | 100 images, 1068x847 px | N/A |
-| COLLECT: Counterfactual Oral Lesion Library for Explainable Concept Testing | Borealis | [COLLECT Dataset](https://doi.org/10.5683/SP3/KXYCNY) | 2026 | Canada | 10.5683/SP3/KXYCNY | Routine dental examinations; clinical intra-oral images collected by certified oral pathologists | AI model robustness, interpretability, explainable concept testing, and diagnostic reliability in oral lesion classification | Intraoral clinical photography | Digital cameras under standard clinic lighting | CC BY-NC-ND 4.0 | Certified oral pathologists and oral health experts | Expert-validated lesion labels and structured counterfactual transformations | Image files | 600 images total: 40 baseline images × 5 versions each; resolution not specified | Not specified |
+| Dental caries in bitewing radiographs | Mendeley | [Dental caries in bitewing radiographs](https://data.mendeley.com/datasets/4fbdxs7s7w/1) | 2023 | Czech Republic | 10.17632/4fbdxs7s7w.1 | Hospital | Caries detection research | Bitewing radiographs | N/A | CC BY-NC 3.0 | 8 (5 experienced, 3 less) | Box (bounding boxes) | PNG, COCO JSON | 100 images, 1068x847 px | N/A |
 | AKUDENTAL Teeth Instance Segmentation Dataset | GitHub | AKUDENTAL | 2026 | Türkiye | 10.1186/s12903-025-07645-0 | Akdeniz University Dental Hospital | Teeth segmentation, detection, numbering, and cross-dataset AI benchmarking | Panoramic radiographs | Two panoramic X-ray devices; specific models not reported | Publicly available for non-commercial academic research | Expert annotator | Instance-level polygon segmentation | Image files, JSON annotations | 333 panoramic radiographs; 2494×1435 to 2871×1536 px; average approximately 2908×1445 px | Not specified |
 | BRAR-anchored Multimodal Dataset | Figshare | BRAR-anchored multimodal dataset | 2025 | China | 10.1038/s41597-025-06400-y | Department of Periodontology, Shanghai Stomatological Hospital | Periodontal bone resorption assessment, grading, and AI research | Panoramic radiographs with demographic and clinical metadata | Not specified | Openly available via Figshare | Two trained dentists; validated by a senior oral radiology expert | Patient- and tooth-level clinical annotations; BRAR severity grading | JPG, CSV, PDF | 1,104 full-mouth panoramic radiographs; resolution not specified | Anonymized identifiers |
-| Annotated Clinical Image Dataset for Malignant and Potentially Malignant Oral Lesions | Zenodo | Annotated Clinical Image Dataset | 2025 | Egypt | 10.1038/s41415-025-9007-6 | Oral Medicine Clinic, Faculty of Dentistry, Cairo University | AI training and classification of normal, low-risk, and high-risk oral lesions | Intraoral clinical photography | Standardized clinical photography with proper lighting; camera model not specified | CC BY-NC-ND 4.0; restricted access upon request | Two oral medicine specialists with PhDs and >10 years clinical experience | Bounding-box annotations of lesions and anatomical regions; JSON | JPG, JSON | 9,201 original intraoral images; dimensions vary from 40,992 to 24,216,480 total pixels | Not specified |
-| Dataset of Annotated Oral Cavity Images for Oral Cancer Detection | Zenodo | Dataset of Annotated Oral Cavity Images for Oral Cancer Detection | 2024 | Sri Lanka | 10.1016/j.oraloncology.2024.106946 | Dental Teaching Hospital, University of Peradeniya | Diagnosis of oral cancer and oral potentially malignant disorders | Intraoral oral-cavity photography | Mobile phone cameras | Open access | Clinicians using custom-made annotation software | Polygon annotations of oral cavity and lesion boundaries; COCO format | Image files, COCO annotations, patient metadata | 3,000 anonymized high-quality images from 714 patients | Not specified |
-| Annotated intraoral image dataset for dental caries detection | Zenodo / Scientific Data | [Zenodo](https://zenodo.org/records/14827784) | 2025 | Pakistan | 10.5281/zenodo.14827784 (dataset); 10.1038/s41597-025-05647-9 (paper) | Government schools, Mithi, Sindh (Aga Khan University) | AI-driven dental caries detection research | Intraoral photographs | Samsung Galaxy A23 (Android 14.0) | CC BY-NC-ND 4.0 | 2 dentists (>2 years experience), calibrated by specialist; third resolved disagreements | Bounding boxes (object detection; primary ‘d’, permanent ‘D’) | JPG; LabelMe (.json), YOLO (.txt), PASCAL VOC (.xml), COCO (.json) | 6,313 images (ages 10–24); with/without cheek retractors; 5 views per patient (maxillary/mandibular occlusal, left/right lateral, frontal) | Not specified |
-| Mixed Dentition Orthopantomogram Dataset for AI Research in Pediatric Dental Cariology (MD-OPG) | Zenodo; GitHub | [Zenodo record](https://zenodo.org/records/17786082); [GitHub repository](https://github.com/IASBS-AI-LAB/MD-OPG/tree/main) | 2025 dataset release; 2026 publication | Iran (Zanjan) | [10.5281/zenodo.17786082](https://doi.org/10.5281/zenodo.17786082) | Retrospective, de-identified digital panoramic radiographs selected from archival records of a private dental clinic in Zanjan, Iran; dataset developed with the Institute for Advanced Studies in Basic Sciences (IASBS) and Zanjan University of Medical Sciences (ZUMS) | Pediatric dental assessment, diagnosis, treatment planning, and development/benchmarking of AI systems for pediatric dental-caries detection | Digital orthopantomogram (OPG); panoramic dental radiograph | Not specified in the publication, Zenodo record, or accessible repository metadata | No dataset-specific reuse license specified in accessible metadata; associated publication is CC BY, but this should not automatically be considered the dataset license | Two trained mid-level dental-radiograph annotators performed initial annotations; two experienced dental specialists reviewed and resolved disagreements to establish consensus labels | Polygonal region-of-interest annotations in JSON: `P` for proximal caries, `O` for occlusal caries, and rectangular `Z` for the smile-zone/crown-bearing region; derived smile-zone masks available for segmentation | PNG images; JSON annotations; distributed as `MD_OPG.rar` | 170 panoramic radiographs; each original full image is 1920 × 1535 px. Smile-zone images have variable original dimensions and are padded to 440 × 1000 px for segmentation. Dataset includes 716 proximal-caries labels and 179 occlusal-caries labels | Individual file names not specified in accessible documentation; archive: `MD_OPG.rar`; image files: `.png`; annotation files: `.json` |
+| Annotated Clinical Image Dataset for Malignant and Potentially Malignant Oral Lesions | Zenodo | [Annotated Clinical Image Dataset](https://zenodo.org/records/14571990) | 2025 | Egypt | 10.5281/zenodo.14571990 (dataset); 10.1038/s41415-025-9007-6 | Oral Medicine Clinic, Faculty of Dentistry, Cairo University | AI training and classification of normal, low-risk, and high-risk oral lesions | Intraoral clinical photography | Standardized clinical photography with proper lighting; camera model not specified | CC BY 4.0; restricted access upon request | Two oral medicine specialists with PhDs and >10 years clinical experience | Bounding-box annotations of lesions and anatomical regions; JSON | JPG, JSON | 9,201 original intraoral images; dimensions vary from 40,992 to 24,216,480 total pixels | Not specified |
+| Dataset of Annotated Oral Cavity Images for Oral Cancer Detection | Zenodo | [Dataset of Annotated Oral Cavity Images for Oral Cancer Detection](https://zenodo.org/records/10664056) | 2024 | Sri Lanka | 10.5281/zenodo.10664056 (dataset); 10.1016/j.oraloncology.2024.106946 | Dental Teaching Hospital, University of Peradeniya | Diagnosis of oral cancer and oral potentially malignant disorders | Intraoral oral-cavity photography | Mobile phone cameras | CC BY-NC-ND 4.0; restricted access | Clinicians using custom-made annotation software | Polygon annotations of oral cavity and lesion boundaries; COCO format | Image files, COCO annotations, patient metadata | 3,000 anonymized high-quality images from 714 patients | Not specified |
+| Annotated intraoral image dataset for dental caries detection | Zenodo / Scientific Data | [Zenodo](https://zenodo.org/records/14827784) | 2025 | Pakistan | 10.5281/zenodo.14827784 (dataset); 10.1038/s41597-025-05647-9 (paper) | Government schools, Mithi, Sindh (Aga Khan University) | AI-driven dental caries detection research | Intraoral photographs | Samsung Galaxy A23 (Android 14.0) | CC BY 4.0 | 2 dentists (>2 years experience), calibrated by specialist; third resolved disagreements | Bounding boxes (object detection; primary ‘d’, permanent ‘D’) | JPG; LabelMe (.json), YOLO (.txt), PASCAL VOC (.xml), COCO (.json) | 6,313 images (ages 10–24); with/without cheek retractors; 5 views per patient (maxillary/mandibular occlusal, left/right lateral, frontal) | Not specified |
+| Mixed Dentition Orthopantomogram Dataset for AI Research in Pediatric Dental Cariology (MD-OPG) | Zenodo; GitHub | [Zenodo record](https://zenodo.org/records/17786082); [GitHub repository](https://github.com/IASBS-AI-LAB/MD-OPG/tree/main) | 2025 dataset release; 2026 publication | Iran (Zanjan) | [10.5281/zenodo.17786082](https://doi.org/10.5281/zenodo.17786082) | Retrospective, de-identified digital panoramic radiographs selected from archival records of a private dental clinic in Zanjan, Iran; dataset developed with the Institute for Advanced Studies in Basic Sciences (IASBS) and Zanjan University of Medical Sciences (ZUMS) | Pediatric dental assessment, diagnosis, treatment planning, and development/benchmarking of AI systems for pediatric dental-caries detection | Digital orthopantomogram (OPG); panoramic dental radiograph | Not specified in the publication, Zenodo record, or accessible repository metadata | CC BY 4.0 | Two trained mid-level dental-radiograph annotators performed initial annotations; two experienced dental specialists reviewed and resolved disagreements to establish consensus labels | Polygonal region-of-interest annotations in JSON: `P` for proximal caries, `O` for occlusal caries, and rectangular `Z` for the smile-zone/crown-bearing region; derived smile-zone masks available for segmentation | PNG images; JSON annotations; distributed as `MD_OPG.rar` | 170 panoramic radiographs; each original full image is 1920 × 1535 px. Smile-zone images have variable original dimensions and are padded to 440 × 1000 px for segmentation. Dataset includes 716 proximal-caries labels and 179 occlusal-caries labels | Individual file names not specified in accessible documentation; archive: `MD_OPG.rar`; image files: `.png`; annotation files: `.json` |
 | PRAD-10K | GitHub | [PRAD-10K](https://github.com/nkicsl/PRAD) | 2025 | China | 10.1007/978-3-032-05169-1_46 (MICCAI 2025 chapter); 10.48550/arXiv.2504.07760 (preprint) | Clinical periapical radiographs collected for endodontic and periodontic diagnosis; annotated by professional endodontists | Auxiliary diagnosis and benchmark model development for periapical radiograph analysis | Periapical radiographs (PR) | Not specified | Not specified; described as partially available to the public through an application process due to copyright and commercial considerations; 5,000 of the 10,000 images available on request | Two endodontists with over 8 years of experience, plus one computer science researcher | Pixel-level annotations for 9 anatomical structures, lesions, restorations, and medical devices; classification labels for periodontitis, apical periodontitis, and inadequate root canal filling | Not specified | 10,000 clinical periapical radiographs | Not specified |
 | Dataset for Automating Dental Condition Detection on Panoramic Radiographs | Zenodo | [Zenodo record](https://zenodo.org/records/15487430) | 2025 | Romania | 10.5281/zenodo.15487430 (dataset); 10.3390/diagnostics14202336 (Mureșanu et al. 2024); 10.1016/j.mex.2025.103696 (Eftimie et al. 2025) | Department of Maxillofacial Surgery and Radiology, Iuliu Hațieganu University of Medicine and Pharmacy, Cluj-Napoca, Romania; retrospectively collected April 2021-December 2023, plus an external validation set from other Cluj-Napoca medical centers | Automated detection of dental conditions to support diagnosis, treatment planning, and risk stratification | Panoramic radiographs | Vatech PCH-2500 (Vatech, Hwaseong, Republic of Korea) | CC BY 4.0, subject to an additional database usage agreement restricting use to non-commercial research and education and prohibiting redistribution | Three calibrated researchers using Makesense.ai v1.11.0; inter-observer agreement ICC = 0.91 | Bounding boxes (YOLO format) across 14 classes: implant, prosthetic restoration, obturation, endodontic treatment, carious lesion, bone resorption, impacted tooth, apical periodontitis, root fragment, furcation lesion, apical surgery, root resorption, orthodontic device, surgical device | JPEG (.jpg) | 1,628 panoramic images (training set), plus a separate external validation set of 180 radiographs | Not specified |
-| Expert Annotated Mandibular Third Molar (ExAn-MTM) Dataset | Mendeley | [ExAn-MTM Dataset](https://data.mendeley.com/datasets/t8k59p35p6/1) | 2025 | Türkiye | 10.1007/s11227-025-07775-w | Derived and re-annotated from the UESB panoramic radiograph dataset (Silva et al., 2018) | Detection and explainable AI classification of mandibular third molar eruption status to support surgical decision-making | Panoramic radiographs | Not specified | Not specified | One experienced oral and maxillofacial radiologist using the MakeSense annotation tool | Bounding boxes (YOLO format), 2 classes: e-MTM (erupted) and i-MTM (impacted) | Image files with YOLO-format label files; organized into train/valid folders | 973 panoramic radiographs; training set 875 images (624 e-MTM, 980 i-MTM annotations) | Not specified |
+| Expert Annotated Mandibular Third Molar (ExAn-MTM) Dataset | Mendeley | [ExAn-MTM Dataset](https://data.mendeley.com/datasets/t8k59p35p6/1) | 2025 | Türkiye | 10.1007/s11227-025-07775-w | Derived and re-annotated from the UESB panoramic radiograph dataset (Silva et al., 2018) | Detection and explainable AI classification of mandibular third molar eruption status to support surgical decision-making | Panoramic radiographs | Not specified | CC BY-NC-ND 4.0 | One experienced oral and maxillofacial radiologist using the MakeSense annotation tool | Bounding boxes (YOLO format), 2 classes: e-MTM (erupted) and i-MTM (impacted) | Image files with YOLO-format label files; organized into train/valid folders | 973 panoramic radiographs; training set 875 images (624 e-MTM, 980 i-MTM annotations) | Not specified |
 | A Multi-Center Dental Panoramic Radiography Image Dataset for Impacted Teeth, Periodontitis, and Dental Caries | GitHub | [qinxin99/qinxini](https://github.com/qinxin99/qinxini) | 2024 | China | 10.1007/s10278-024-00972-8 | Three hospitals: Stomatological Hospital of the General Hospital of Ningxia Medical University (Yinchuan), People's Hospital of Yinchuan City (Ningxia), and a hospital in Shenzhen, Guangdong Province; ethical approval KYLL-2021066 | Multi-center benchmarking of segmentation and classification models for impacted teeth, periodontitis, and dental caries to improve cross-center generalization | Panoramic radiographs | Instrumentarium Dental OP200D (Center 1); Veraviewepocs and ORTHOPHOS XG (Center 2); Sirona X-ray machine (Center 3) | Available on request through GitHub; no standard license specified, stated for research use | Two dentists (25 and 18 years of clinical experience) performed initial annotation; two additional associate professors (15 years' experience each) reviewed and resolved disagreements | Manual contour outlining in ITK-SNAP, converted from DICOM to NIFTI; labels for impacted teeth, caries lesions, and periodontal bone-loss areas | DICOM converted to NIFTI | 6,580 total images across 3 centers (4,940 + 716 + 880 core sets after exclusions: 5,557 + 734 + 126 + 163 = 6,580 in final grouping); 2,567 impacted-teeth images, 2,736 periodontitis images, 1,277 caries images; resolutions 2976×1536, 2893×1480, 2440×1280, and 2440×1292 px depending on center | Not specified |
 | COLLECT: Counterfactual Oral Lesion Library for Explainable Concept Testing | Borealis | [COLLECT](https://doi.org/10.5683/SP3/KXYCNY) | 2026 | Canada | 10.5683/SP3/KXYCNY, 10.1177/00220345261466240 | Routine dental examinations; clinical intra-oral images collected by certified oral pathologists | AI model robustness, interpretability, explainable concept testing, and diagnostic reliability in oral lesion classification | Intraoral clinical photography | Digital cameras under standard clinic lighting | CC BY-NC-ND 4.0 | Certified oral pathologists and oral health experts | Expert-validated lesion labels and structured counterfactual transformations | Image files | 600 images total: 40 baseline images × 5 versions each; resolution not specified | Not specified |
-| GingivitisSeg | Zenodo / GitHub | [GingivitisSeg](https://github.com/zeynepozdemir/GingivitisSeg) | 2026 | Türkiye | 10.48550/arXiv.2611.15184 (paper); 10.5281/zenodo.21098897 (dataset) | Ankara University Faculty of Dentistry (432 clinical images) + public source (Duy et al., 529 images) | Gingivitis segmentation, computer-assisted periodontal assessment, AI benchmarking | Intraoral photograph | Smartphone cameras (clinical subset); secondary use of existing public photographs | Public (paper CC BY-NC-SA 4.0); dataset publicly released | 2 dental experts (one >10 years experience, one postgraduate resident); joint consensus review | Pixel-level (binary gingival inflammation masks) | Intraoral images + segmentation masks | 961 images; native width 416–7286 px, height 218–4863 px; mean ≈4346 × 2894; mean gingivitis area 3.51% | Not specified |
+| GingivitisSeg | Zenodo / GitHub | [GingivitisSeg](https://github.com/zeynepozdemir/GingivitisSeg) | 2026 | Türkiye | 10.48550/arXiv.2611.15184 (paper); 10.5281/zenodo.21098897 (dataset) | Ankara University Faculty of Dentistry (432 clinical images) + public source (Duy et al., 529 images) | Gingivitis segmentation, computer-assisted periodontal assessment, AI benchmarking | Intraoral photograph | Smartphone cameras (clinical subset); secondary use of existing public photographs | CC BY 4.0 | 2 dental experts (one >10 years experience, one postgraduate resident); joint consensus review | Pixel-level (binary gingival inflammation masks) | Intraoral images + segmentation masks | 961 images; native width 416–7286 px, height 218–4863 px; mean ≈4346 × 2894; mean gingivitis area 3.51% | Not specified |
 | ToothPix: A multi-focus oral panoramic X-ray image dataset based on pixel-level annotations | Zenodo | [ToothPix](https://zenodo.org/records/18439233) | 2026 | China | 10.5281/zenodo.18439233 (dataset); 10.1038/s41597-026-07021-9 (article) | Changsha Stomatological Hospital; clinical images acquired July 2024–February 2025 | Routine dental imaging; subsequent AI segmentation and detection research | Panoramic radiographs | Manufacturer and model not reported | Restricted; application and signed Data Use Agreement required | 20 dental imaging specialists, each with ≥3 years of experience | LabelMe polygon annotations of individual teeth; RGB segmentation masks | BMP/PNG images; JSON annotations; RGB PNG masks | 8,655 radiographs from 8,655 patients; 1890 × 841 px; >30,186 individual-tooth annotations | 0001/0001.bmp; 0001/0001.png; 0001/0001.json |
-| Dental Odontogenic Lesion CBCT and Histopathology Integrated Dataset (DOLCHID) | Figshare | [DOLCHID](https://doi.org/10.6084/m9.figshare.30156622) | 2025 dataset citation in authors’ repository; 2026 article | China | 10.6084/m9.figshare.30156622 (dataset); 10.1038/s41597-026-07112-7 (article) | School & Hospital of Stomatology, Wuhan University; surgically treated patients | Preoperative imaging and postoperative histopathological diagnosis; subsequent segmentation and classification research | CBCT; H&E histopathology | NewTom VG; Olympus light microscope | CC BY according to Figshare metadata; exact licence version not verified | 3 radiologists and 2 pathologists, each with >10 years of experience; cross-review and consensus | 3D CBCT lesion masks; histopathology ROI masks; four diagnostic classes | NIfTI (.nii.gz) volumes and masks; PNG histopathology images and masks | 262 paired cases: 44 dentigerous cysts, 54 radicular cysts, 92 odontogenic keratocysts, 72 ameloblastomas; reported CBCT voxel size 0.3 mm; histopathology pixel dimensions not reported | AME_1_CBCT_Image.nii.gz; AME_1_CBCT_Label.nii.gz; AME_1_HIST_Image.png; AME_1_HIST_Label.png |
+| Dental Odontogenic Lesion CBCT and Histopathology Integrated Dataset (DOLCHID) | Figshare | [DOLCHID](https://doi.org/10.6084/m9.figshare.30156622) | 2025 dataset citation in authors’ repository; 2026 article | China | 10.6084/m9.figshare.30156622 (dataset); 10.1038/s41597-026-07112-7 (article) | School & Hospital of Stomatology, Wuhan University; surgically treated patients | Preoperative imaging and postoperative histopathological diagnosis; subsequent segmentation and classification research | CBCT; H&E histopathology | NewTom VG; Olympus light microscope | CC BY 4.0 | 3 radiologists and 2 pathologists, each with >10 years of experience; cross-review and consensus | 3D CBCT lesion masks; histopathology ROI masks; four diagnostic classes | NIfTI (.nii.gz) volumes and masks; PNG histopathology images and masks | 262 paired cases: 44 dentigerous cysts, 54 radicular cysts, 92 odontogenic keratocysts, 72 ameloblastomas; reported CBCT voxel size 0.3 mm; histopathology pixel dimensions not reported | AME_1_CBCT_Image.nii.gz; AME_1_CBCT_Label.nii.gz; AME_1_HIST_Image.png; AME_1_HIST_Label.png |
 | COde: Casangels Oro-dental Dataset | Hugging Face | [COde](https://huggingface.co/datasets/zirak-ai/COde) | 2025 dataset citation; 2026 article | China | 10.57967/hf/6421 (dataset); 10.1038/s41597-026-07342-9 (article) | Suzhou Dental Doctor Outpatient Clinic; routine visits during 2018–2025 | Routine care; subsequent multimodal anomaly classification and report-generation research | Intraoral photographs; panoramic/periapical radiographs; CBCT-derived 2D images; clinical text | Canon D60 with 100 mm macro lens, as reported; Sirona Galileos CBCT; other X-ray models not specified | CC BY 4.0 | Licensed dental practitioners verified report-derived labels; number and experience not reported | Clinical-report-derived anomaly labels; Chinese/English narratives; diagnoses, treatment plans and follow-up notes | JPEG; CSV; JSON; ShareGPT-format JSON; ZIP distribution | 50,000 photographs and 8,056 radiographic images; 8,775 checkups from 4,800 patients; longest image dimension resized to 448 px | checkup_id followed by sequential image index; literal example not reported |
 | A multi-physician dental clinical dataset with structured EMR narratives and paired panoramic radiographs | Figshare | [Dental clinical dataset](https://doi.org/10.6084/m9.figshare.32219928) | 2026 article; initial repository release date not verified | China | 10.6084/m9.figshare.32219928 (dataset); 10.1038/s41597-026-08544-x (article) | Department of Stomatology, First Affiliated Hospital of Shihezi University; adult outpatient records, 2022–2025 | Routine outpatient care; subsequent research linking narratives, diagnoses, treatment decisions and imaging | Panoramic radiographs; structured EMR narratives | Not specified in accessible article webpage | CC BY 4.0 verified for Figshare v2; article-associated v3 licence not independently inspected | 5 physician authors; 20 double-transcription staff; 3 dental quality raters; 2 bilingual dental reviewers | 17 structured fields; category-level ICD-10 codes; synchronized Chinese/English narratives | Main dataset file extensions not verified; archive not inspected | 463 adult cases; 443 paired panoramic radiographs; pixel dimensions not verified | Not verified; individual filenames unavailable in retrieved sources |
 | CODE: Comprehensive Oral Mucosa Database with Explanations | Figshare | https://doi.org/10.6084/m9.figshare.30550889 | 2026 | India | 10.1016/j.dib.2026.113270 (article); 10.6084/m9.figshare.30550889 (dataset) | ICMR-funded SMITA project; outpatient and community screening in Tamil Nadu | Normative oral mucosal feature learning, anomaly detection, segmentation, and AI-assisted oral screening research | Smartphone intraoral photographs | OnePlus Nord CE4 Lite 5G; vivo Y33s; Xiaomi 11 | CC BY 4.0, explicitly reported for dataset version 5.0 | Two calibrated oral pathologists, approximately three years of experience each; disagreements resolved by consensus | VIA polygon annotations of anatomical structures, mucosal sub-sites, lesion boundaries, and regions of interest; linked participant metadata | JPG; JSON; XLSX | 5,566 images from 704 participants: 5,386 normal and 180 abnormal; variable pixel dimensions after cropping; annotated and unannotated versions are not independent images | SMITA03453_KSR_DT.jpg |
-| DentFilm v1.0: An expert-annotated clinical image dataset of complete denture biofilm | Zenodo | https://doi.org/10.5281/zenodo.22813487 | 2026 | Brazil | 10.1016/j.dib.2026.113318 (article); 10.5281/zenodo.22813487 (dataset) | School of Dentistry, Federal University of Alfenas; 30 maxillary complete-denture wearers | Biofilm segmentation and quantification from unstained complete-denture photographs | Clinical photographs of complete dentures | Canon EOS Rebel T7; Canon EF 100 mm f/2.8 Macro lens; flash-assisted acquisition | Dataset licence requires repository verification; article is CC BY 4.0 | One trained examiner using ibisPaintX | Binary pixel-level biofilm masks drawn on unstained photographs using corresponding disclosed photographs as visual references | JPG photographs; PNG masks; tabular metadata; XLSX demographic data; PDF/TXT documentation | Paper reports 630 photographs and 90 masks from 30 participants; native resolution 6000 × 4000; analysis preprocessing 240 × 160; conflicting statements about release of disclosed images require repository verification | Exact filenames not specified in the supplied paper |
-| A dataset of preclinical tooth preparation images | Mendeley Data | https://doi.org/10.17632/27kp5jg4c3.3 | 2026 | Jordan | 10.1016/j.dib.2026.112900 (article); 10.17632/27kp5jg4c3.3 (dataset) | Jordan University of Science and Technology; artificial-tooth crown preparations by 533 fourth-year dental students | Automated preclinical preparation assessment, educational feedback, classification, and quality-score prediction | Multi-view photographs of prepared artificial teeth | Canon EOS 250D/Rebel SL3; Sigma 105 mm f/2.8 DG Macro HSM OS lens; Canon Macro Ring Lite MR-14EX | Dataset licence requires repository verification; article is CC BY-NC 4.0 | One specialist prosthodontist; no inter-rater reliability testing | Tooth-type labels; five binary rubric criteria; aggregate score 0–5; derived pass/fail and ordinal feedback categories | JPG; XLSX; ZIP archives; Python stitching script | 1,283 preparations represented by 3,849 separate-view images at 400 × 400 and 1,283 composites at 1200 × 400; these are alternate representations, not independent samples | 6_C_L.jpg; Annotation.xlsx; Stitched Images.zip; Separate View Images.zip; stitching.py |
-| AIRC-LABDEN: A multi-modal dataset for dental plaque diagnosis of patients with fixed labial orthodontic appliances | Mendeley Data, two parts | https://doi.org/10.17632/g8yhdvgjy2.3 ; https://doi.org/10.17632/xjs4bfgzj5.3 | 2026 | Vietnam | 10.1016/j.dib.2026.112833 (article); 10.17632/g8yhdvgjy2.3 and 10.17632/xjs4bfgzj5.3 (dataset parts) | VNU University of Medicine and Pharmacy and 108 Military Central Hospital, Hanoi; 148 orthodontic patients | Plaque localization and multimodal plaque assessment in patients with fixed labial appliances | Intraoral photographs with anonymized clinical records | Canon RP; Canon RF 100 mm f/2.8 L Macro lens; Godox MF12 flash; Dantech KD1 diffuser | Dataset licence requires repository verification; article is CC BY-NC 4.0 | Two dentists with at least five years of experience; YOLOv8-assisted proposals followed by expert verification | Bounding boxes for gingival, incisal, mesial, and distal regions around brackets; plaque presence/absence and tooth identifiers; linked clinical metadata | TXT labels; DOCX clinical records; JSON mapping; CSV split file; image extension requires verification | 10,450 images reported from 148 patients; processed resolution 5536 × 4160; augmentation described, so original-image count requires verification | patientxxxx.docx; teeth_position_mapping.json; Data_splits.csv |
+| DentFilm v1.0: An expert-annotated clinical image dataset of complete denture biofilm | Zenodo | https://doi.org/10.5281/zenodo.22813487 | 2026 | Brazil | 10.1016/j.dib.2026.113318 (article); 10.5281/zenodo.22813487 (dataset) | School of Dentistry, Federal University of Alfenas; 30 maxillary complete-denture wearers | Biofilm segmentation and quantification from unstained complete-denture photographs | Clinical photographs of complete dentures | Canon EOS Rebel T7; Canon EF 100 mm f/2.8 Macro lens; flash-assisted acquisition | CC BY 4.0 | One trained examiner using ibisPaintX | Binary pixel-level biofilm masks drawn on unstained photographs using corresponding disclosed photographs as visual references | JPG photographs; PNG masks; tabular metadata; XLSX demographic data; PDF/TXT documentation | Paper reports 630 photographs and 90 masks from 30 participants; native resolution 6000 × 4000; analysis preprocessing 240 × 160; conflicting statements about release of disclosed images require repository verification | Exact filenames not specified in the supplied paper |
+| A dataset of preclinical tooth preparation images | Mendeley Data | https://doi.org/10.17632/27kp5jg4c3.3 | 2026 | Jordan | 10.1016/j.dib.2026.112900 (article); 10.17632/27kp5jg4c3.3 (dataset) | Jordan University of Science and Technology; artificial-tooth crown preparations by 533 fourth-year dental students | Automated preclinical preparation assessment, educational feedback, classification, and quality-score prediction | Multi-view photographs of prepared artificial teeth | Canon EOS 250D/Rebel SL3; Sigma 105 mm f/2.8 DG Macro HSM OS lens; Canon Macro Ring Lite MR-14EX | CC BY 4.0 | One specialist prosthodontist; no inter-rater reliability testing | Tooth-type labels; five binary rubric criteria; aggregate score 0–5; derived pass/fail and ordinal feedback categories | JPG; XLSX; ZIP archives; Python stitching script | 1,283 preparations represented by 3,849 separate-view images at 400 × 400 and 1,283 composites at 1200 × 400; these are alternate representations, not independent samples | 6_C_L.jpg; Annotation.xlsx; Stitched Images.zip; Separate View Images.zip; stitching.py |
+| AIRC-LABDEN: A multi-modal dataset for dental plaque diagnosis of patients with fixed labial orthodontic appliances | Mendeley Data, two parts | https://doi.org/10.17632/g8yhdvgjy2.3 ; https://doi.org/10.17632/xjs4bfgzj5.3 | 2026 | Vietnam | 10.1016/j.dib.2026.112833 (article); 10.17632/g8yhdvgjy2.3 and 10.17632/xjs4bfgzj5.3 (dataset parts) | VNU University of Medicine and Pharmacy and 108 Military Central Hospital, Hanoi; 148 orthodontic patients | Plaque localization and multimodal plaque assessment in patients with fixed labial appliances | Intraoral photographs with anonymized clinical records | Canon RP; Canon RF 100 mm f/2.8 L Macro lens; Godox MF12 flash; Dantech KD1 diffuser | CC BY 4.0 | Two dentists with at least five years of experience; YOLOv8-assisted proposals followed by expert verification | Bounding boxes for gingival, incisal, mesial, and distal regions around brackets; plaque presence/absence and tooth identifiers; linked clinical metadata | TXT labels; DOCX clinical records; JSON mapping; CSV split file; image extension requires verification | 10,450 images reported from 148 patients; processed resolution 5536 × 4160; augmentation described, so original-image count requires verification | patientxxxx.docx; teeth_position_mapping.json; Data_splits.csv |
 | DentUnity | GitHub | [DentUnity](https://github.com/Zangir/dentunity) | 2026 | UAE (authors); upstream sources undocumented | 10.48550/arXiv.2612.03671 | Two Kaggle community releases (panoramic annotation-tool export; intraoral photographs from “multiple hospitals and reputable dental websites”) | Multi-task dental AI training and evaluation (classification, detection, instance segmentation) with copy-lineage-clean splits | Intraoral photographs; panoramic radiographs | Not documented | Build kit (manifests, labels, splits): CC BY-NC 4.0; code: MIT; model weights: AGPL-3.0; images not distributed (upstream Kaggle terms apply) | Inherited from sources (not re-annotated); 78.2% of exact-duplicate detection groups carry conflicting boxes | Multi-label classification; bounding boxes; instance masks | YOLO trees; CSV manifests; sha256 content hashes (no original file names) | 10,456 distinct images (3,899 IO-CLS photographs, 1,373 IO-DET, 5,929 panoramic); 64,226 annotations; panoramic stored at 640 px long side; intraoral long side <1,024 px | Content-hash keyed; no original file names released |
 | ORAL CANCER DATASET (zaidpy) | Kaggle | [ORAL CANCER DATASET](https://www.kaggle.com/datasets/zaidpy/oral-cancer-dataset) | 2024 | Unknown | N/A | Not specified | Oral cancer detection using machine learning | Intraoral photograph | Not specified | Apache 2.0 | Not specified | Label | JPEG (.jpeg) | 950 images: 500 oral cancer and 450 non-cancer; resolution not specified | Oral Cancer/Oral Cancer Dataset/CANCER/001.jpeg; Oral cancer Dataset 2.0/OC Dataset kaggle new/NON CANCER/450.jpeg |
 
@@ -123,7 +122,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition**: Dental diagnosis and AI research
 - **Imaging Modality**: Orthopantomograms (OPGs)
 - **Equipment Detail**: Orthophos XG 3-D (Dentsply Sirona GmbH, Germany)
-- **License Type**: Creative Commons License (Open Access)
+- **License Type**: CC BY 4.0
 - **Annotators**: Specialist dentists trained in annotation
 - **Annotation Type**: Instance Segmentation
 - **Files Formats**: PNG
@@ -145,7 +144,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: Multiple trained technicians
 - **Annotation Type**: Image segmentation and labeling
 - **File Formats**: DICOM and PNG
-- **Images and Resolutions**: 329 CBCT images, 1 panoramic image (1468x2904 resolution), 16,203 periapical radiographs with various resolutions
+- **Images and Resolutions**: 329 CBCT files, 8 panoramic radiographs, and 16,203 periapical radiographs generated from CBCT
 - **Example of File Names**: 0006_0.dcm, 0006_1.png, PeX-ray_0001_1.tif
 
 ### DENTEX Panoramic Dataset
@@ -159,11 +158,11 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition**: Dental diagnosis
 - **Imaging Modality**: Panoramic radiographs
 - **Equipment Detail**: VistaPano S X-ray unit (Durr Dental, Germany)
-- **License Type**: No License Specified
+- **License Type**: CC BY 4.0
 - **Annotators**: Not specified
 - **Annotation Type**: Label
 - **Files Formats**: PNG
-- **Images and Resolutions**: Panoramic images, multiple resolutions ranging from 2048x989 to 2950x1330
+- **Images and Resolutions**: 2,332 panoramic images, multiple resolutions ranging from 2048x989 to 2950x1330
 - **Example of File Names**: train_30.png, val_12.png
 
 ### CTooth Dataset
@@ -182,7 +181,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotation Type**: Label
 - **Annotation Software**: IITKSNAP
 - **Files Formats**: DICOM (.dcm)
-- **Images and Resolutions**: DICOM standard, raw images
+- **Images and Resolutions**: 168 images (CBCT volumes): 22 fully annotated and 146 unlabeled. DICOM.
 - **Example of File Names**: *.dcm
 
 ### Panoramic Dental X-rays With Segmented Mandibles
@@ -191,8 +190,8 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Dataset URL**: [Panoramic Dental X-rays With Segmented Mandibles](https://data.mendeley.com/datasets/hxt48yk462/2)
 - **Year**: 2020
 - **Country**: Iran
-- **DOI**: 10.1117/1.JMI.2.4.044003
-- **Source of Data Acquisition**: Dental clinics
+- **DOI**: 10.17632/hxt48yk462.2 (dataset); 10.1117/1.JMI.2.4.044003
+- **Source of Data Acquisition**: Noor Medical Imaging Center, Qom
 - **Reason for Image Acquisition**: Dental diagnosis, research
 - **Imaging Modality**: Panoramic radiographs
 - **Equipment Detail**: Soredex CranexD digital panoramic x-ray unit
@@ -200,7 +199,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: 2
 - **Annotation Type**: Pixel-level
 - **Files Formats**: PNG
-- **Images and Resolutions**: Panoramic images, multiple resolutions ranging from 2048x989 to 2950x1330
+- **Images and Resolutions**: 232 panoramic images from 116 patients, multiple resolutions ranging from 2048x989 to 2950x1330
 - **Image Manipulation**: Cropped
 - **Example of File Names**: 1.png, 85.png, etc.
 
@@ -219,7 +218,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **License Type**: CC BY-SA 4.0
 - **Annotators**: Not specified
 - **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Panoramic images, 256x512 px
+- **Images and Resolutions**: 1,269 images, JPEG, 256x512 px
 - **Image Quality**: Cropped
 - **Image Manipulation**: Cropped
 - **Contains Additional Information**: Yes, an Excel sheet (named: _annotations.csv) with image size and description of each image
@@ -240,7 +239,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: 5
 - **Annotation Type**: Pixel-level
 - **Files Formats**: PNG
-- **Images and Resolutions**: Panoramic images, 1435x2943
+- **Images and Resolutions**: 75 panoramic images, 1435x2943
 - **Image Quality**: Raw images
 - **Image Manipulation**: Cropped
 - **Contains Additional Information**: Yes, Readme file
@@ -260,7 +259,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: Not specified
 - **Annotation Type**: Label
 - **Files Formats**: PNG
-- **Images and Resolutions**: Cropped Panoramic images, 250x152
+- **Images and Resolutions**: 188 images, cropped, 250x152
 - **Image Quality**: Raw images
 - **Image Manipulation**: Cropped
 - **Contains Additional Information**: Yes, readme file, model description, mask file and several xlsx files to describe the data
@@ -281,7 +280,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: Not specified
 - **Annotation Type**: Pixel-level
 - **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Cephalometric, 2048x1555 and 1804x2148
+- **Images and Resolutions**: 600 images, cephalometric, 2048x1555 and 1804x2148
 - **Image Quality**: Raw images
 - **Example of File Names**: N/A
 
@@ -300,7 +299,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: 2
 - **Annotation Type**: Label
 - **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Panoramic images, 840x1615
+- **Images and Resolutions**: 1,000 panoramic images, 840x1615
 - **Example of File Names**: 1.JPG, 2.JPG, etc.
 
 
@@ -316,11 +315,11 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Imaging Modality**: Intra-oral 3D scans
 - **Equipment Detail**: Primescan, Trios3, iTero Element 2 Plus
 - **License Type**: CC BY-NC-ND 4.0
-- **Annotators**: 50
+- **Annotators**: Not specified
 - **Annotation Type**: Pixel-level
 - **Annotation Software**: Custom tool mentioned
 - **Files Formats**: DICOM (.dcm)
-- **Images and Resolutions**: DICOM standard, raw images
+- **Images and Resolutions**: 1,800 images (intraoral 3D scans) from 900 patients. DICOM.
 - **Contains Additional Information**: Yes, Annotations included
 - **Example of File Names**: *.dcm
 
@@ -339,7 +338,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotators**: No
 - **Annotation Type**: Pixel-level
 - **Files Formats**: PNG
-- **Images and Resolutions**: Panoramic images, 1250 x 3122 px
+- **Images and Resolutions**: 117 panoramic images, 1250 x 3122 px
 - **Image Quality**: Raw images
 - **Example of File Names**: 93.png, 85.png, etc.
 
@@ -359,7 +358,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Annotation Type**: Label
 - **Annotation Software**: Labelme, Labelimg
 - **Files Formats**: PNG
-- **Images and Resolutions**: Photos, 861x755 (Height 861 px, Width: 755 px)
+- **Images and Resolutions**: 1,250 images, 861x755 (Height 861 px, Width: 755 px)
 - **Image Quality**: Raw images
 - **Example of File Names**: 140826072926_st.png, etc.
 
@@ -370,15 +369,15 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Year**: 2022
 - **Country**: India
 - **DOI**: N/A
-- **Source of Data Acquisition**: Hospitals
+- **Source of Data Acquisition**: ENT hospitals in Ahmedabad
 - **Reason for Image Acquisition**: Diagnostic for oral diseases
 - **Imaging Modality**: Intraoral photograph
-- **Equipment Detail**: N/A
+- **Equipment Detail**: Digital camera
 - **License Type**: Copyright the Authors
 - **Annotators**: Not specified
 - **Annotation Type**: Label
-- **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Photos, 825 x 1100 px
+- **Files Formats**: JPEG and PNG
+- **Images and Resolutions**: 131 images, 825 x 1100 px
 - **Image Quality**: Raw images
 - **Example of File Names**: 324950_1100.jpg, IMG_3506-e1564923599677.jpg, etc.
 
@@ -388,16 +387,16 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Dataset URL**: [Pulp Exposure](https://doi.org/10.6084/m9.figshare.23930368.v1)
 - **Year**: 2023
 - **Country**: Saudi Arabia, Spain, Korea
-- **DOI**: 10.1186/s12903-023-03251-0
+- **DOI**: 10.6084/m9.figshare.23930368 (dataset file); 10.1186/s12903-023-03251-0
 - **Source of Data Acquisition**: Dental clinics, University Dental School Clinic
 - **Reason for Image Acquisition**: Not described
 - **Imaging Modality**: Intraoral radiographs
 - **Equipment Detail**: N/A
-- **License Type**: No License Specified
+- **License Type**: CC BY 4.0
 - **Annotators**: 10
 - **Annotation Type**: Box
 - **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Periapical, 1402 x 1876
+- **Images and Resolutions**: 50 images, periapical, 1402 x 1876
 - **Image Quality**: Raw images
 - **Example of File Names**: Test Dataset 22.jpg, Test Dataset 17.jpg etc...
 
@@ -407,16 +406,16 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Dataset URL**: [Panoramic-Paraguay](https://zenodo.org/records/4457648)
 - **Year**: 2021
 - **Country**: Paraguay
-- **DOI**: 10.3390/s21093110
-- **Source of Data Acquisition**: University Dental School Clinic
+- **DOI**: 10.5281/zenodo.4457648 (dataset); 10.3390/s21093110
+- **Source of Data Acquisition**: Departamento de Radiología, Facultad de Odontología, Universidad Nacional de Asunción
 - **Reason for Image Acquisition**: Not described
 - **Imaging Modality**: Panoramic radiographs
-- **Equipment Detail**: N/A
-- **License Type**: No License Specified
-- **Annotators**: 60
+- **Equipment Detail**: Owandy I-max Touch
+- **License Type**: CC BY 4.0
+- **Annotators**: Not specified
 - **Annotation Type**: N/A
-- **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Panoramic images, 1024 x 2041 px
+- **Files Formats**: JPEG
+- **Images and Resolutions**: 598 panoramic radiographs, 2041 x 1024
 - **Image Quality**: Raw images
 - **Example of File Names**: 104.jpg, 133.jpg, etc...
 
@@ -424,60 +423,59 @@ This repository serves as a centralized database of datasets for artificial inte
 ### Panoramic Dental Xray Dataset
 
 - **Database**: Mendeley
-- **Dataset URL**: [Panoramic Dental Xray Dataset](https://data.mendeley.com/datasets/73n3kz2k4k/2)
+- **Dataset URL**: [Panoramic Dental Xray Dataset](https://data.mendeley.com/datasets/73n3kz2k4k/3)
 - **Year**: 2023
 - **Country**: Tunisia
-- **DOI**: 10.1007/s11042-023-17568-z
+- **DOI**: 10.17632/73n3kz2k4k.3 (dataset); 10.1007/s11042-023-17568-z
 - **Source of Data Acquisition**: Dental clinics
 - **Reason for Image Acquisition**: Dental diagnosis, research
 - **Imaging Modality**: Panoramic radiographs
-- **Equipment Detail**: N/A
+- **Equipment Detail**: Orthoralix 9200 for the first two parts; Dentio III for the third part
 - **License Type**: CC BY 4.0
 - **Annotators**: 2
 - **Annotation Type**: Pixel-level
 - **Annotation Software**: VGG Image Annotator
-- **Files Formats**: JPEG (.jpg, .jpeg, .jfif, .pjpeg, .pjp)
-- **Images and Resolutions**: Panoramic images, 1464 x 2964 px
+- **Files Formats**: JPEG
+- **Images and Resolutions**: 221 panoramic images: 107 at 2964 x 1464, 60 at 1024 x 512, and 54 at 2888 x 1309
 - **Image Quality**: Raw images
 - **Example of File Names**: 18.jpg, 22.jpg, etc..
 
 ###  PhysioNet Multimodal
 
-- **Database**: Google Datasets
+- **Database**: PhysioNet
 - **Dataset URL**: [PhysioNet Multimodal Dental Dataset](https://physionet.org/content/multimodal-dental-dataset/1.0.0/)
 - **Year**: 2022
 - **Country**: China
 - **DOI**: 10.13026/s5z3-2766
-- **Source of Data Acquisition**: Dental clinics
+- **Source of Data Acquisition**: Dental clinic, Guilin Medical University
 - **Reason for Image Acquisition**: Dental diagnosis, research
-- **Imaging Modality**: Cone Beam Computed Tomography (CBCT), Panoramic radiographs
-- **Equipment Detail**: PhysioNet
+- **Imaging Modality**: Cone Beam Computed Tomography (CBCT), Panoramic radiographs, generated periapical radiographs
+- **Equipment Detail**: CBCT machine with a 2D flat panel detector; manufacturer not named on the repository page
 - **License Type**: PhysioNet Restricted Health Data License 1.5.0
-- **Annotators**: 56
+- **Annotators**: 13
 - **Annotation Type**: Box
-- **Annotation Software**: 13
-- **Files Formats**: DICOM (.dcm)
-- **Images and Resolutions**: DICOM standard, raw images
+- **Files Formats**: DICOM (.dcm), TIFF
+- **Images and Resolutions**: 574 CBCT files, 13 panoramic radiographs, and 29,199 periapical radiographs generated from CBCT from 389 patients
 - **Contains Additional Information**: Yes, LICENSE.txt and excel files
 - **Example of File Names**: Folder name: 0006_0, 0008_0, etc.. Slices: Slice_0000.dcm, Slice_0001.dcm, etc..
 
  ### Dual-Labeled Dental Dataset
 
 - **Database**: Kaggle
-- **Dataset URL**: [Dual-Labeled Dental Dataset](A dual-labeled dataset)
+- **Dataset URL**: https://www.kaggle.com/datasets/zwbzwb12341234/a-dual-labeled-dataset
 - **Year**: 2023
-- **Country**: Unknown
-- **DOI**: N/A
-- **Source of Data Acquisition**: Dental clinics
+- **Country**: China
+- **DOI**: 10.1186/s12903-024-04984-2
+- **Source of Data Acquisition**: China-Japan Union Hospital of Jilin University, Wuxi Stomatology Hospital, People's Hospital of Zhengzhou, three dental clinics, and public datasets
 - **Reason for Image Acquisition**: Dental diagnosis, research
 - **Imaging Modality**: Panoramic radiographs
-- **Equipment Detail**: N/A
+- **Equipment Detail**: Orthophos XG, Planmeca ProMax, and Bondream 1020 for the self-collected subset
 - **License Type**: Unknown
-- **Annotators**: Yes
-- **Annotation Type**: Label
-- **Files Formats**: PNG
-- **Images and Resolutions**: Panoramic images, file sizes vary from 374 KB to 3.44 MB
-- **Number of Images**: 500 uploaded (2000 total expected)
+- **Annotators**: Five medical workers; a senior doctor reviewed the annotations
+- **Annotation Type**: Polygon labels for numbering and tooth state
+- **Files Formats**: PNG, JSON
+- **Images and Resolutions**: 500 images currently uploaded. The Kaggle description states a larger set of 2,000 radiographs. File sizes vary from 374 KB to 3.44 MB
+- **Number of Images**: 500 uploaded
 - **Image Labeling Information**: Teeth were numbered using the FDI notation (33 labels); seven status labels include 'Tooth without anomalies,' 'Tooth with fillings,' 'Tooth with RCT,' etc.
 - **Example of File Names**: 2005.png, 2006.png, etc.
 - **Expected Update Frequency**: Remaining files expected by December 31
@@ -485,21 +483,21 @@ This repository serves as a centralized database of datasets for artificial inte
 
  ### ORCHID: Oral Cancer Histology Image Database
 
-- **Database**: medRxiv
-- **Dataset URL**: [ORCHID](ORCHID)
+- **Database**: Zenodo
+- **Dataset URL**: https://zenodo.org/records/12636426
 - **Year**: 2024
 - **Country**: India
-- **DOI**: [10.1038/s41597-024-03836-6](https://doi.org/10.1038/s41597-024-03836-6)
+- **DOI**: 10.5281/zenodo.12636426 (training set); 10.5281/zenodo.12646943 (validation and test); 10.1038/s41597-024-03836-6
 - **Source of Data Acquisition**: Hospitals, Research Institutes (e.g., Jamia Millia Islamia, Rajendra Institute of Medical Sciences)
 - **Reason for Image Acquisition**: Diagnosis of oral submucous fibrosis (OSMF) and oral squamous cell carcinoma (OSCC)
 - **Imaging Modality**: Histopathology (H&E stained slides)
-- **Equipment Detail**: Bright field microscopy (1000X effective magnification using a 100X objective lens)
-- **License Type**: Unknown
+- **Equipment Detail**: Leedz Microimaging bright field microscopy, 1000X effective magnification using a 100X objective lens
+- **License Type**: CC BY 4.0
 - **Annotators**: Yes
 - **Annotation Type**: Patch-level
 - **Files Formats**: PNG
-- **Images and Resolutions**: 300x300 pixel patches generated from 100X objective images
-- **Number of Images**: Approximately 300,000 image patches
+- **Images and Resolutions**: 512x512 pixel patches generated from 1000X images. A total patch count was not stated in the retrieved paper text.
+- **Number of Images**: Not specified
 - **Example of File Names**: `ORCHID_InstitutionID_SampleID_ImageID_PatchID.png`
 - **Dataset Highlights**:
   - Includes sub-classifications for OSCC into well-differentiated (WD), moderately-differentiated (MD), and poorly-differentiated (PD) categories.
@@ -508,10 +506,10 @@ This repository serves as a centralized database of datasets for artificial inte
 ### Vident-real: An Intra-Oral Video Dataset for Multi-Task Learning
 
 - **Database:** Gdańsk University of Technology
-- **Dataset URL:** [Vident-real.zip](http://Vident-real.zip)
+- **Dataset URL:** https://mostwiedzy.pl/en/open-research-data/vident-real-an-intra-oral-video-dataset-for-multi-task-learning,104032256156938-0
 - **Year:** 2024
 - **Country:** Poland
-- **DOI:** [10.34808/vjnh-9c35](http://10.34808/vjnh-9c35)
+- **DOI:** 10.34808/vjnh-9c35
 - **Source of Data Acquisition:** Medical University of Gdańsk
 - **Reason for Image Acquisition:** Conservative dental treatments
 - **Imaging Modality:** Intra-oral video recordings
@@ -565,7 +563,7 @@ This repository serves as a centralized database of datasets for artificial inte
 ### Incisor Pulp Chamber Tomographic Images (IPCTI)
 
 - **Database:** Mendeley
-- **Dataset URL:** [IPCTI Dataset](https://data.mendeley.com/datasets/)
+- **Dataset URL:** https://data.mendeley.com/datasets/bjxgd4nyfg/2
 - **Year:** 2025
 - **Country:** Brazil
 - **DOI:** 10.1016/j.dib.2025.112033
@@ -573,11 +571,12 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Forensic odontology, dental age estimation
 - **Imaging Modality:** Cone Beam Computed Tomography (CBCT)
 - **Equipment Detail:** Not specified (standardized CBCT scanning protocols)
-- **License Type:** CC (Creative Commons)
+- **License Type:** CC BY 4.0
 - **Annotators:** Not specified
-- **Annotation Type:** Bounding box annotations for tooth localization
-- **Files Formats:** Image files
+- **Annotation Type:** Bounding box and segmentation annotations
+- **Files Formats:** JPEG (.jpg), CSV, JSON
 - **Images and Resolutions:**
+  - 2,648 images, CBCT-derived, from 662 patients
   - CBCT images of upper central incisors
   - Coronal and sagittal views per scan
   - Cohort: Brazilian individuals aged 18 to 60
@@ -598,7 +597,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Dental disease detection and classification using deep learning
 - **Imaging Modality:** Panoramic radiographs
 - **Equipment Detail:** Samsung A52 (SM-A525F), 64 megapixels, f/1.8, 26 mm focal length
-- **License Type:** CC BY-NC 4.0
+- **License Type:** CC BY 4.0
 - **Annotators:** 2 dentists (16 and 32 years of experience); annotated using CVAT
 - **Annotation Type:** Bounding box (object detection)
 - **Files Formats:** JPEG (.jpg), JSON
@@ -628,7 +627,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Dental condition analysis in children, machine learning research
 - **Imaging Modality:** Intraoral photograph
 - **Equipment Detail:** Not specified
-- **License Type:** CC (Creative Commons)
+- **License Type:** CC BY 4.0
 - **Annotators:** Not specified
 - **Annotation Type:** Label (categorized by view and arch type)
 - **Files Formats:** Image files
@@ -645,7 +644,7 @@ This repository serves as a centralized database of datasets for artificial inte
 ### Dental Periapical X-ray Dataset
 
 - **Database:** Mendeley
-- **Dataset URL:** [Dental Periapical X-ray Dataset](https://data.mendeley.com/datasets/)
+- **Dataset URL:** https://data.mendeley.com/datasets/8ys8jssm9k/1
 - **Year:** 2024
 - **Country:** Jordan
 - **DOI:** 10.1016/j.dib.2024.110539
@@ -653,7 +652,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Dental periapical disease diagnosis using deep learning
 - **Imaging Modality:** Intraoral radiographs (periapical)
 - **Equipment Detail:** Not specified
-- **License Type:** CC BY-NC 4.0
+- **License Type:** CC BY 4.0
 - **Annotators:** Not specified
 - **Annotation Type:** Pixel-level segmentation (healthy vs. diseased)
 - **Files Formats:** Image files
@@ -677,7 +676,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Apical periodontitis detection and classification
 - **Imaging Modality:** Panoramic radiographs
 - **Equipment Detail:** Not specified
-- **License Type:** CC BY-NC 4.0
+- **License Type:** CC BY 4.0
 - **Annotators:** 3 experienced dentists
 - **Annotation Type:** Label (based on Periapical Lesions Classification)
 - **Files Formats:** JPEG (.jpg)
@@ -726,52 +725,13 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason:** Caries lesion detection, inter-annotator variability, ML evaluation
 - **Imaging Modality:** Bitewing radiographs
 - **Equipment:** N/A
-- **License:** Open (Mendeley)
+- **License:** CC BY-NC 3.0
 - **Annotators:** 8 dentists (5 experienced, 3 less)
 - **Annotation Type:** Rectangular bounding boxes (COCO JSON)
 - **Files Formats:** PNG images, COCO JSON annotations
 - **Images and Resolutions:** 100 images, 1068x847 px (rescaled/padded)
 - **Example:** dental_rtg_test.zip (75.4 MB)
-- **Notes:** Used in Tichý et al. (Clinical Oral Investigations)
-  - Punch biopsy specimens fixed in 4% buffered formalin, dehydrated in alcohol series, cleared in xylene
-  - 100x images suitable for architectural/tissue-level analysis
-  - 400x images suitable for cellular-level textural feature analysis
-  - First publicly available dataset of normal oral epithelium and OSCC histopathological images
-
-### COLLECT: Counterfactual Oral Lesion Library for Explainable Concept Testing
-
-- **Database:** Borealis
-- **Dataset URL:** [COLLECT: Counterfactual Oral Lesion Library for Explainable Concept Testing](https://doi.org/10.5683/SP3/KXYCNY)
-- **Version:** 1.1
-- **Year:** 2026
-- **Country:** Canada
-- **DOI:** 10.5683/SP3/KXYCNY
-- **Authors:** Tavakoli Tafti, Kioumars; D'Souza, Zaneta; Ajam, Amena; Chauvin, Peter; Magalhaes, Marcos; Fuoco, Jessie; Sperandio, Felipe Fornias; Al-Shehri, Mohammed; Tichy, Antonin; Tamimi, Faleh; Ducret, Maxime; Schwendicke, Falk; Madathil, Sreenath
-- **Source of Data Acquisition:** Clinical intra-oral images collected during routine dental examinations by certified oral pathologists
-- **Reason for Image Acquisition:** AI model robustness, interpretability, explainable concept testing, and diagnostic reliability in oral lesion classification
-- **Imaging Modality:** Intraoral clinical photography
-- **Equipment Detail:** Digital cameras under standard clinic lighting
-- **License Type:** Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)
-- **Annotators:** Certified oral pathologists and oral health experts
-- **Annotation Type:** Expert-validated lesion categories with structured counterfactual modifications of lesion size, color, and opacity
-- **Files Formats:** Image files
-- **Images and Resolutions:**
-  - 40 high-quality baseline clinical images
-  - 10 baseline images for each lesion category
-  - Five versions generated per baseline image: one original image and four counterfactual versions
-  - 600 images total
-  - Image resolution not specified
-- **Lesion Categories:**
-  - Aphthous Ulcer
-  - Geographic Tongue (GT)
-  - Hairy Tongue (HT)
-  - Oral Squamous Cell Carcinoma (OSCC)
-- **Ethical Approval:** McGill University IRB #[A07-M40-21B, 24-11-096]
-- **Additional Notes:**
-  - Each baseline image was verified by histopathology or expert assessment.
-  - **Size modifications:** Aphthous ulcer lesion area was progressively increased in four steps, with each stage adding 25% of the original lesion size. Geographic Tongue, Hairy Tongue, and OSCC lesions were progressively reduced across four steps, with each step decreasing lesion size by 10%.
-  - **Color modifications:** Aphthous ulcers and Hairy Tongue lesions had red saturation increased in 25% increments to approximate the appearance of OSCC and Geographic Tongue, respectively. OSCC lesions had whiteness progressively increased to mimic Aphthous Ulcer coloration. Geographic Tongue lesions received a dark brown tint to resemble Hairy Tongue.
-  - **Opacity modifications:** Lesions were progressively faded by decreasing opacity by 25% per stage until the lesion completely disappeared and was replaced with healthy-appearing mucosa.
+- **Notes:** Used in Tichý et al. (Clinical Oral Investigations). Histopathology sentences previously attached here belonged to the oral-cancer histology entry and were removed.
 
 ### AKUDENTAL Teeth Instance Segmentation Dataset
 
@@ -846,7 +806,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** AI training, validation, and testing for classification of normal oral findings, low-risk lesions, oral potentially malignant disorders, and oral cancer
 - **Imaging Modality:** Intraoral clinical photography
 - **Equipment Detail:** Full-mouth clinical photographs captured with proper lighting; camera model not specified
-- **License Type:** CC BY-NC-ND 4.0; restricted access upon request
+- **License Type:** CC BY 4.0; restricted access upon request
 - **Annotators:** Two oral medicine specialists, each with a PhD and more than 10 years of clinical experience
 - **Annotation Type:** Bounding-box annotations outlining lesions and designated oral regions
 - **Annotation Software:** LabelMe
@@ -876,7 +836,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Development of machine learning and AI systems for diagnosis and prognosis of oral cancer and oral potentially malignant disorders
 - **Imaging Modality:** Oral cavity clinical photography
 - **Equipment Detail:** Mobile phone cameras
-- **License Type:** Open access
+- **License Type:** CC BY-NC-ND 4.0; restricted access
 - **Annotators:** Clinicians
 - **Annotation Type:** Polygon-shaped annotations of oral cavity boundaries and lesion boundaries
 - **Annotation Software:** Custom-made software developed by the research team
@@ -905,7 +865,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Publicly available annotated dataset for AI dental caries detection
 - **Imaging Modality:** Intraoral photographs
 - **Equipment Detail:** Samsung Galaxy A23 (Android version 14.0)
-- **License Type:** Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+- **License Type:** CC BY 4.0
 - **Annotators:** Two dentists (A.K., A.N.) with >2 years experience; calibrated by specialist (N.A.); disagreements resolved by third dentist
 - **Annotation Type:** Bounding boxes for visible carious teeth (labels ‘d’ primary, ‘D’ permanent)
 - **Files Formats:** JPG images; annotations in LabelMe (.json), YOLO (.txt), PASCAL VOC (.xml), COCO (.json)
@@ -932,7 +892,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Routine pediatric dental assessment, diagnosis, and treatment planning. The collection was curated for AI research on detection and segmentation of dental caries in children with mixed dentition.  
 - **Imaging Modality:** Digital orthopantomogram (OPG), also called a panoramic dental radiograph.  
 - **Equipment Detail:** Not specified in the article, Zenodo record, or accessible GitHub metadata.  
-- **License Type:** No dataset-specific license was specified in the accessible metadata. The accompanying *Sensors* paper is distributed under a Creative Commons Attribution license; however, this publication license should not be assumed to apply to the image dataset.  
+- **License Type:** CC BY 4.0  
 - **Annotators:** Two trained mid-level dental-radiograph annotators conducted the initial annotation. Two experienced dental specialists subsequently reviewed annotations and resolved disagreements to create consensus labels.  
 - **Annotation Type:**  
   - Polygon annotations for proximal caries, represented by `P`  
@@ -1020,7 +980,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Support explainable AI detection of mandibular third molar (MTM) eruption status (erupted vs. impacted) to inform surgical decision-making
 - **Imaging Modality:** Panoramic radiographs (PR)
 - **Equipment Detail:** Not specified
-- **License Type:** Not specified
+- **License Type:** CC BY-NC-ND 4.0
 - **Annotators:** One experienced oral and maxillofacial radiologist, using the MakeSense annotation tool
 - **Annotation Type:** Bounding boxes in YOLO format, two classes: e-MTM (erupted mandibular third molar) and i-MTM (impacted mandibular third molar)
 - **Files Formats:** Image files with YOLO-format label files, organized in train/images, train/labels, valid/images, valid/labels folders
@@ -1101,7 +1061,7 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Reason for Image Acquisition:** Development and reproducible benchmarking of semantic segmentation models for gingival inflammation
 - **Imaging Modality:** Intraoral photographs
 - **Equipment Detail:** Smartphone cameras under clinical conditions (original clinical subset); details of the secondary public-source images reported in Duy et al.
-- **License Type:** Publicly available; associated preprint under CC BY-NC-SA 4.0
+- **License Type:** CC BY 4.0
 - **Annotators:** Two dental experts (Department of Periodontology; one with >10 years experience, one postgraduate resident). Joint calibration on representative images, separate initial annotation of subsets, then joint review with consensus resolution of boundary disagreements. Intraobserver ICC = 0.80 on a 30-image re-annotation subset. Quantitative interobserver agreement not calculated (no independent dual annotation before consensus).
 - **Annotation Type:** Pixel-level binary segmentation masks of gingival inflammation (redness, edema, contour change); no severity grading; clinical indices (GI, MGI, BOP) not used to define masks
 - **Files Formats:** Intraoral images and corresponding segmentation masks (exported via Roboflow JSON then converted); predefined train/val/test splits
@@ -1173,7 +1133,7 @@ This repository serves as a centralized database of datasets for artificial inte
   - Reported field of view: 23 × 17 cm.
   - Reported voxel size: 0.3 mm.
   - Olympus light microscope.
-- **License Type:** CC BY, as displayed in indexed Figshare dataset metadata. The exact licence version was not verified. The article’s separate CC BY-NC-ND 4.0 licence should not be substituted for the dataset licence.
+- **License Type:** CC BY 4.0
 - **Annotators:** Three radiologists and two pathologists, each with more than ten years of experience; assigned subsets were cross-reviewed to consensus. Histological diagnoses were reviewed by two pathologists, with a third adjudicator when necessary.
 - **Annotation Type:**
   - Three-dimensional CBCT lesion segmentation masks.
@@ -1279,7 +1239,7 @@ This repository serves as a centralized database of datasets for artificial inte
   - Canon EF 100 mm f/2.8 Macro lens.
   - Flash-assisted acquisition.
   - Shutter speed 1/160 s, aperture f/11, ISO 100, and autofocus.
-- **License Type:** Dataset licence requires verification on Zenodo. The article is published under CC BY 4.0.
+- **License Type:** CC BY 4.0
 - **Annotators:** One trained examiner using ibisPaintX.
 - **Annotation Type:**
   - Manual binary pixel-level segmentation of biofilm.
@@ -1332,7 +1292,7 @@ This repository serves as a centralized database of datasets for artificial inte
   - Sigma 105 mm f/2.8 DG Macro HSM OS lens.
   - Canon Macro Ring Lite MR-14EX.
   - Shutter speed 1/125 s, aperture f/5.6, ISO 100, and autofocus.
-- **License Type:** Dataset licence requires repository verification. The article is published under CC BY-NC 4.0.
+- **License Type:** CC BY 4.0
 - **Annotators:**
   - One specialist prosthodontist provided the reference evaluations.
   - No inter-rater reliability testing was performed.
@@ -1389,7 +1349,7 @@ This repository serves as a centralized database of datasets for artificial inte
   - Canon RF 100 mm f/2.8 L Macro lens.
   - Godox MF12 macro flash.
   - Dantech KD1 diffuser kit.
-- **License Type:** Dataset licence requires repository verification. The article is published under CC BY-NC 4.0.
+- **License Type:** CC BY 4.0
 - **Annotators:**
   - Two dentists with at least five years of clinical experience.
   - Semi-automated YOLOv8 proposals followed by manual review and expert verification.
@@ -1466,3 +1426,41 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Example of File Names:** Oral Cancer/Oral Cancer Dataset/CANCER/001.jpeg; Oral cancer Dataset 2.0/OC Dataset kaggle new/CANCER/001.jpeg; Oral cancer Dataset 2.0/OC Dataset kaggle new/NON CANCER/450.jpeg
 - **Additional Notes:** Provenance is undocumented. The Kaggle description and public metadata do not record country, acquisition source, equipment, annotators, ethics approval, or patient identifiers. The uploader name was not used to infer a country. The modality was determined by inspecting sample images, which show photographs of the lips and oral region. Kaggle version 2 was last updated on 2024-02-27; version 1 was an initial release on 2024-02-10. The public file listing contains 1,700 JPEG files in two folders: Oral Cancer/Oral Cancer Dataset (500 CANCER and 250 NON CANCER) and Oral cancer Dataset 2.0/OC Dataset kaggle new (500 CANCER and 450 NON CANCER). The description count of 950 matches the second folder. Whether the two folders contain independent images is not documented, so the catalogue count follows the description rather than the file total. No DOI is recorded.
 - **Verification Status:** Recorded from the Kaggle dataset page, the public dataset metadata API, and the public file listing.
+
+### COde: Casangels Oro-dental Dataset
+
+- **Database:** Hugging Face
+- **Dataset URL:** https://huggingface.co/datasets/zirak-ai/COde
+- **Year:** 2025 dataset citation; 2026 article
+- **Country:** China
+- **DOI:** 10.57967/hf/6421 (dataset); 10.1038/s41597-026-07342-9 (article)
+- **Source of Data Acquisition:** Suzhou Dental Doctor Outpatient Clinic; routine visits during 2018–2025
+- **Reason for Image Acquisition:** Routine care; subsequent multimodal anomaly classification and report-generation research
+- **Imaging Modality:** Intraoral photographs; panoramic/periapical radiographs; CBCT-derived 2D images; clinical text
+- **Equipment Detail:** Canon D60 with 100 mm macro lens, as reported; Sirona Galileos CBCT; other X-ray models not specified
+- **License Type:** CC BY 4.0
+- **Annotators:** Licensed dental practitioners verified report-derived labels; number and experience not reported
+- **Annotation Type:** Clinical-report-derived anomaly labels; Chinese/English narratives; diagnoses, treatment plans and follow-up notes
+- **Files Formats:** JPEG; CSV; JSON; ShareGPT-format JSON; ZIP distribution
+- **Images and Resolutions:** 50,000 photographs and 8,056 radiographic images; 8,775 checkups from 4,800 patients; longest image dimension resized to 448 px
+- **Example of File Names:** checkup_id followed by sequential image index; literal example not reported
+- **Additional Notes:** Distinct from CODE: Comprehensive Oral Mucosa Database with Explanations.
+
+### A multi-physician dental clinical dataset with structured EMR narratives and paired panoramic radiographs
+
+- **Database:** Figshare
+- **Dataset URL:** https://doi.org/10.6084/m9.figshare.32219928
+- **Year:** 2026 article; initial repository release date not verified
+- **Country:** China
+- **DOI:** 10.6084/m9.figshare.32219928 (dataset); 10.1038/s41597-026-08544-x (article)
+- **Source of Data Acquisition:** Department of Stomatology, First Affiliated Hospital of Shihezi University; adult outpatient records, 2022–2025
+- **Reason for Image Acquisition:** Routine outpatient care; subsequent research linking narratives, diagnoses, treatment decisions and imaging
+- **Imaging Modality:** Panoramic radiographs; structured EMR narratives
+- **Equipment Detail:** Not specified in accessible article webpage
+- **License Type:** CC BY 4.0 verified for Figshare v2; article-associated v3 licence not independently inspected
+- **Annotators:** 5 physician authors; 20 double-transcription staff; 3 dental quality raters; 2 bilingual dental reviewers
+- **Annotation Type:** 17 structured fields; category-level ICD-10 codes; synchronized Chinese/English narratives
+- **Files Formats:** Main dataset file extensions not verified; archive not inspected
+- **Images and Resolutions:** 463 adult cases; 443 paired panoramic radiographs; pixel dimensions not verified
+- **Example of File Names:** Not verified; individual filenames unavailable in retrieved sources
+- **Additional Notes:** Figshare version 3 description confirms 463 outpatient cases with paired panoramic radiographs. The v3 licence field was empty in the Figshare API response.
