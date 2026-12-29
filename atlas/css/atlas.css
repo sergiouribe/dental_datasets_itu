@@ -122,7 +122,7 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
 #methods, #cite, #compare { margin-top: 1rem; }
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
   margin: 1.4rem 0;
 }
@@ -258,7 +258,7 @@ input[type="search"], select, input[type="text"] {
 
 @media (max-width: 900px) {
   .layout, .charts, .card-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
   .layout { display: flex; flex-direction: column; }
   .layout > div { order: 1; }
   .filters { position: static; order: 0; }
