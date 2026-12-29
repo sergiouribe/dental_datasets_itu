@@ -85,6 +85,18 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
   margin: 0 0 0.6rem;
 }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 46rem; }
+.site-domain { margin: -0.2rem 0 0.8rem; color: var(--ink-soft); font-weight: 650; }
+.citation {
+  max-width: 46rem;
+  border-left: 4px solid var(--ink-soft);
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  color: var(--muted);
+}
+.citation p { margin: 0.15rem 0; }
+.cite-kicker { font-weight: 700; color: var(--ink); }
+.cite-title { color: var(--ink); font-weight: 650; }
+.contact-line { margin: 0.8rem 0 0; }
+.stat span[title] { cursor: help; border-bottom: 1px dotted var(--ink-soft); }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

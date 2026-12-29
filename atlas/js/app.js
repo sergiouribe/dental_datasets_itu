@@ -393,13 +393,21 @@
     document.getElementById("status").textContent = "";
     document.getElementById("app").innerHTML = `
       <section class="hero">
-        <h1>Dental imaging datasets, country by country.</h1>
-        <p class="lede">Explore publicly described dental AI datasets from the living catalogue. Counts follow the Markdown source: unknown stays unknown, and original images are preferred over augmented copies.</p>
+        <h1>Dental imaging datasets for AI</h1>
+        <p class="site-domain">dentaldataset.online</p>
+        <div class="citation">
+          <p class="cite-kicker">Online version of</p>
+          <p class="cite-title">Publicly Available Dental Image Datasets for Artificial Intelligence</p>
+          <p>S E Uribe, J Issa, F Sohrabniya, F Schwendicke et al.</p>
+          <p>J Dent Res. 2024 Dec;103(13):1365-1374. Epub 2024 Oct 18.</p>
+          <p>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39422586/">39422586</a> · PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11633071/">PMC11633071</a> · DOI: <a href="https://doi.org/10.1177/00220345241272052">10.1177/00220345241272052</a></p>
+        </div>
+        <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn" type="button" id="reveal-email">Show email</button></p>
         <div class="stats">
           <div class="stat"><b>${totals.datasets}</b><span>Datasets in this view</span></div>
           <div class="stat"><b>${totals.countries}</b><span>Countries with a mapped dataset</span></div>
-          <div class="stat"><b>${totals.images.toLocaleString()}</b><span>Recorded images with a numeric count</span></div>
-          <div class="stat"><b>${totals.knownCounts}</b><span>Datasets with a numeric count, including frames, patches or cases</span></div>
+          <div class="stat"><b>${totals.images.toLocaleString()}</b><span title="Sum of recorded image counts. Frames, patches, teeth, and cases are not included in this total.">images</span></div>
+          <div class="stat"><b>${totals.knownCounts}</b><span title="Datasets that record a numeric count, including frames, patches, teeth, or cases.">Datasets</span></div>
         </div>
       </section>
       <div class="layout">
@@ -442,6 +450,7 @@
       </div>`;
     bindFilters();
     bindCompareButtons();
+    bindEmail();
     document.getElementById("metric-datasets").onclick = () => {
       state.mapMetric = "datasets";
       render();
@@ -654,10 +663,28 @@
     else renderHome();
   }
 
+  function contactAddress() {
+    const user = String.fromCharCode(115, 101, 114, 103, 105, 111) + "." + String.fromCharCode(117, 114, 105, 98, 101);
+    const host = String.fromCharCode(114, 115, 117) + "." + String.fromCharCode(108, 118);
+    return user + "@" + host;
+  }
+
+  function bindEmail() {
+    const btn = document.getElementById("reveal-email");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const addr = contactAddress();
+      const link = document.createElement("a");
+      link.href = "mailto:" + addr;
+      link.textContent = addr;
+      btn.replaceWith(link);
+    });
+  }
+
   window.addEventListener("popstate", render);
   document.body.addEventListener("click", (e) => {
     const a = e.target.closest("a");
-    if (!a || a.target === "_blank" || a.origin !== location.origin) return;
+    if (!a || a.target === "_blank" || a.protocol === "mailto:" || a.origin !== location.origin) return;
     const url = new URL(a.href);
     if (!url.pathname.startsWith(BASE) && url.pathname !== BASE.slice(0, -1)) return;
     if (/\.(md|csv|json|png|jpg)$/i.test(url.pathname)) return;
