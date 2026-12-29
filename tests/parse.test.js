@@ -178,7 +178,8 @@ test("zaidpy oral cancer dataset is one record with documented fields", () => {
   assert.equal(d.imageCount, 950);
   assert.equal(d.imageUnit, "images");
   assert.equal(d.countryUnknown, true);
-  assert.deepEqual(d.modalities, ["Other / unspecified imaging"]);
+  assert.equal(d.modalityOriginal, "Intraoral photograph");
+  assert.deepEqual(d.modalities, ["Intraoral photograph"]);
   assert.ok(d.clinicalAreas.includes("Oral pathology"));
   assert.ok(d.annotations.includes("Image- or region-level label"));
   assert.equal(d.licenseFamily, "Apache 2.0");
@@ -186,6 +187,8 @@ test("zaidpy oral cancer dataset is one record with documented fields", () => {
   assert.equal(d.access, "Public download (check terms)");
   assert.equal(d.year, 2024);
   assert.match(d.notes, /[Pp]rovenance is undocumented/);
+  assert.match(d.notes, /modality was determined by inspecting sample images/i);
+  assert.match(d.notes, /photographs of the lips and oral region/i);
   const lips = catalogue.datasets.filter((x) => /oral cancer \(lips and tongue\)/i.test(x.name));
   assert.equal(lips.length, 1);
   assert.notEqual(lips[0].slug, d.slug);
