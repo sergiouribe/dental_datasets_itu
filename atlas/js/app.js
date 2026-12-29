@@ -145,21 +145,16 @@
   function globalTotals(datasets) {
     const countries = new Set();
     let images = 0;
-    let known = 0;
     datasets.forEach((d) => {
       d.countries.forEach((c) => countries.add(c.iso));
       if (d.imageCount != null && (d.imageUnit === "images" || d.imageUnit === "baseline images")) {
         images += d.imageCount;
-        known += 1;
-      } else if (d.imageCount != null) {
-        known += 1;
       }
     });
     return {
       datasets: datasets.length,
       countries: countries.size,
       images,
-      knownCounts: known,
       unknownCountry: datasets.filter((d) => d.countryUnknown).length,
     };
   }
@@ -417,16 +412,14 @@
         <div class="citation">
           <p class="cite-kicker">Online version of</p>
           <p class="cite-title">Publicly Available Dental Image Datasets for Artificial Intelligence</p>
-          <p>S E Uribe, J Issa, F Sohrabniya, F Schwendicke et al.</p>
-          <p>J Dent Res. 2024 Dec;103(13):1365-1374. Epub 2024 Oct 18.</p>
-          <p>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39422586/">39422586</a> · PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11633071/">PMC11633071</a> · DOI: <a href="https://doi.org/10.1177/00220345241272052">10.1177/00220345241272052</a></p>
+          <p>S E Uribe, J Issa, F Sohrabniya, F Schwendicke et al. J Dent Res. 2024 Dec;103(13):1365-1374.</p>
+          <p>DOI: <a href="https://doi.org/10.1177/00220345241272052">10.1177/00220345241272052</a></p>
         </div>
         <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn reveal-email" type="button" id="reveal-email-top">Show email</button></p>
         <div class="stats">
           <div class="stat"><b>${totals.datasets}</b><span>Datasets in this view</span></div>
           <div class="stat"><b>${totals.countries}</b><span>Countries with a mapped dataset</span></div>
           <div class="stat"><b>${totals.images.toLocaleString()}</b><span title="Sum of recorded image counts. Frames, patches, teeth, and cases are not included in this total.">images</span></div>
-          <div class="stat"><b>${totals.knownCounts}</b><span title="Datasets that record a numeric count, including frames, patches, teeth, or cases.">Datasets</span></div>
         </div>
       </section>
       <div class="layout">
