@@ -297,7 +297,7 @@
       };
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i];
-        const field = line.match(/^\s*[-*]\s+\**([^:*]+)\**\s*[:：]\s*(.*)$/);
+        const field = line.match(/^\s*[-*]\s+\**([^:*]+)\**\s*[:：]\s*(.*)$/) || line.match(/^\s*\*\*([^*]+)\*\*\s*[:：]\s*(.*)$/);
         if (field) {
           flush();
           current = normalizeFieldName(field[1]);
@@ -415,18 +415,15 @@
     };
     if (/panoramic|orthopantomogram|\bopg\b/.test(s)) add("Panoramic radiograph");
     if (/bitewing/.test(s)) add("Bitewing radiograph");
-    if (/periapical|intraoral radiograph|intra-oral radiograph/.test(s) && !/panoramic/.test(s.split("periapical")[0].slice(-20))) {
-      add("Periapical / intraoral radiograph");
-    }
-    if (/intraoral radiograph|intra-oral radiograph/.test(s)) add("Periapical / intraoral radiograph");
+    if (/periapical|intraoral radiograph|intra-oral radiograph/.test(s)) add("Periapical / intraoral radiograph");
     if (/cephalometric/.test(s)) add("Cephalometric radiograph");
     if (/cbct|cone[- ]beam/.test(s)) add("CBCT");
     if (/micro-?ct/.test(s)) add("Micro-CT");
     if (/histopath|h&e|microscop/.test(s)) add("Histopathology");
     if (/3d scan|intra-oral 3d|intraoral 3d/.test(s)) add("Intraoral 3D scan");
     if (/video/.test(s)) add("Intraoral video");
-    if (/photograph|photo|dslr|smartphone|clinical photography|clinical image/.test(s)) add("Intraoral photograph");
-    if (/complete denture|artificial teeth|typodont/.test(s) && !out.includes("Intraoral photograph")) add("Photograph of teeth or prostheses");
+    if (/complete denture|artificial teeth|typodont|prepared artificial/.test(s)) add("Photograph of teeth or prostheses");
+    else if (/photograph|photo|dslr|smartphone|clinical photography|clinical image/.test(s)) add("Intraoral photograph");
     if (/conventional radiograph/.test(s) && !out.includes("Panoramic radiograph") && !out.includes("Bitewing radiograph")) {
       add("Conventional radiograph");
     }
@@ -466,14 +463,15 @@
     if (/oral cancer|oscc|oral lesion|oral patholog|opmd|osmf|mucosa|odontogenic|cyst|ameloblastoma/.test(blob)) add("Oral pathology");
     if (/periodont|gingiv|plaque|brar|bone resorption|bone loss/.test(blob)) add("Periodontology");
     if (/pulp|endodont|periapical lesion|apical periodontitis|root canal|periapical disease/.test(blob)) add("Endodontics");
-    if (/implant|third molar|impacted|oral surgery|mandibul|extraction/.test(blob)) add("Oral and maxillofacial surgery");
+    if (/third molar|impacted tooth|impacted teeth|oral surgery|mandibular third|tooth extraction/.test(blob)) add("Oral and maxillofacial surgery");
     if (/cephalometr|orthodont/.test(blob)) add("Orthodontics");
     if (/forensic|age estimation/.test(blob)) add("Forensic odontology");
     if (/denture|prosthe|tooth preparation|crown preparation/.test(blob)) add("Prosthodontics");
     if (/biofilm|hygiene/.test(blob)) add("Preventive dentistry");
     if (/pediatric|mixed dentition|children/.test(blob)) add("Pediatric dentistry");
-    if (/segment|numbering|labeling|identification/.test(blob) && !areas.length) add("Tooth identification and segmentation");
-    if (/segment|numbering/.test(blob)) add("Tooth identification and segmentation");
+    if (/(tooth|teeth|dentition).{0,40}(segment|numbering|identification|labeling)|(segment|numbering|identification|labeling).{0,40}(tooth|teeth|dentition)/.test(blob)) {
+      add("Tooth identification and segmentation");
+    }
     if (!areas.length) add("General dental imaging");
     return areas;
   }
@@ -486,21 +484,23 @@
       .replace(/article itself is published under[^.]*\.?/g, " ")
       .replace(/article is published under[^.]*\.?/g, " ")
       .replace(/article is cc by[^.]*\.?/g, " ")
-      .replace(/associated preprint under[^.]*\.?/g, " ");
+      .replace(/associated preprint under[^.]*\.?/g, " ")
+      .replace(/paper cc by[^.]*\.?/g, " ")
+      .replace(/article.?s separate[^.]*\.?/g, " ");
     if (/non-commercial|noncommercial|by-nc|academic research|research and education|research use|research purposes/.test(datasetLicenseText)) {
       restrictions.push("Non-commercial or research-only restriction");
     }
     if (/no deriv|by-nd|noderiv/.test(datasetLicenseText)) restrictions.push("No derivatives");
     if (/sharealike|by-sa/.test(datasetLicenseText)) restrictions.push("Share-alike");
-    if (/data use agreement|dua|signed/.test(datasetLicenseText)) restrictions.push("Data use agreement required");
+    if (/data use agreement|\bdua\b|signed data use/.test(datasetLicenseText)) restrictions.push("Data use agreement required");
     if (/upon request|on request|application|restricted access|partially available|not re-hosted|images are not/.test(datasetLicenseText)) {
       restrictions.push("Access restricted or application required");
     }
     if (/prohibit.*redistribut|not.*redistribut/.test(datasetLicenseText)) restrictions.push("Redistribution restricted");
 
     const articleOnly = /article is published|article itself is published|associated preprint under|paper is distributed|publication license|accompanying .{0,40} paper is|article.?s separate/.test(s);
-    const datasetUnverified = /license requires|requires verification|requires repository|not independently inspected|exact licence version not verified|exact license version not verified/.test(s);
-    const datasetSaysBy = /cc by 4\.0, explicitly|cc by according to figshare|cc by, as displayed/.test(s);
+    const datasetUnverified = /license requires|requires verification|requires repository|exact licence version not verified|exact license version not verified/.test(s);
+    const datasetSaysBy = /cc by 4\.0, explicitly|cc by according to figshare|cc by, as displayed|cc by 4\.0 verified/.test(s);
 
     let family = "Unspecified";
     if (!original || isUnknown(original) || /no license specified|not specified as a standard|no dataset-specific/.test(s)) {
@@ -509,11 +509,11 @@
       family = "Unspecified";
     } else if (/physionet restricted/.test(s)) family = "Restricted / custom";
     else if (/copyright the authors|all rights reserved/.test(s)) family = "All rights reserved";
-    else if (datasetSaysBy && /version not verified|licence version not verified/.test(s)) family = "Creative Commons (version unspecified)";
+    else if (datasetSaysBy && /version (?:was )?not verified|licence version (?:was )?not verified|license version (?:was )?not verified/.test(s)) family = "Creative Commons (version unspecified)";
     else if (datasetSaysBy) family = "CC BY";
     else if (/cc by-nc-nd|attribution-noncommercial-noderivatives/.test(s) && !/should not be substituted/.test(s)) family = "CC BY-NC-ND";
-    else if (/cc by-nc-sa/.test(s) && !articleOnly && !/preprint under cc by-nc-sa/.test(s)) family = "CC BY-NC-SA";
-    else if (/cc by-nc|attribution-noncommercial 4|by-nc 4|by-nc 3/.test(s) && !articleOnly) family = "CC BY-NC";
+    else if (/cc by-nc-sa/.test(s) && !articleOnly && !/preprint under cc by-nc-sa|paper cc by-nc-sa/.test(s)) family = "CC BY-NC-SA";
+    else if (/cc by-nc(?!-)|attribution-noncommercial 4|by-nc 4|by-nc 3/.test(s) && !articleOnly && !/paper cc by-nc|preprint under cc by-nc/.test(s)) family = "CC BY-NC";
     else if (/cc by-sa|sharealike/.test(s)) family = "CC BY-SA";
     else if (/cc by-nd/.test(s)) family = "CC BY-ND";
     else if (/\bcc by 4\.0\b/.test(s) && !articleOnly) family = "CC BY";
@@ -534,10 +534,11 @@
 
   function normalizeAccess(licenseInfo, urlText) {
     const s = ((licenseInfo.original || "") + " " + (urlText || "")).toLowerCase();
-    if (/upon request|on request|application|restricted|dua|data use agreement|partially available|not re-hosted/.test(s)) {
+    if (/physionet restricted/.test(s)) return "Restricted / credentialed";
+    if (/upon request|on request|application process|restricted access|data use agreement|partially available|not re-hosted|images are not distributed/.test(s)) {
       return "Restricted / on request";
     }
-    if (/physionet restricted/.test(s)) return "Restricted / credentialed";
+    if ((licenseInfo.restrictions || []).length) return "Public download with extra conditions";
     if (licenseInfo.family === "Unspecified" && /unknown/.test(s)) return "Unknown";
     if (/open|public|cc by|creative commons|freely/.test(s)) return "Public download (check terms)";
     return "Unknown";
@@ -614,6 +615,25 @@
     }
 
     const lower = text.toLowerCase();
+
+    const imagesOnly = [rec.images, rec.imageCountText].filter(Boolean).join("\n");
+    const imagesLower = imagesOnly.toLowerCase();
+    const train = imagesLower.match(/training dataset:\s*(\d[\d,]*)/) || imagesLower.match(/(\d[\d,]*)\s+panoramic images\s*\(training set\)/);
+    const valid = imagesLower.match(/external validation set(?: of)?:?\s*(\d[\d,]*)/);
+    if (train) {
+      result.count = parseNumber(train[1]);
+      result.uncertain = Boolean(valid);
+      result.note = valid
+        ? "Used the recorded training-set count. The external validation set of " + valid[1] + " was not added."
+        : "Used the recorded training-set count.";
+      return result;
+    }
+    const pairedRadio = imagesOnly.match(/(\d[\d,]*)\s+paired panoramic radiographs/i);
+    if (pairedRadio) {
+      result.count = parseNumber(pairedRadio[1]);
+      result.note = "Used the recorded paired panoramic radiograph count.";
+      return result;
+    }
 
     // Prefer an explicitly labelled original count.
     const orig = lower.match(/(\d[\d,]*)\s+original/);
@@ -778,17 +798,40 @@
     return STUDY_2024.some((item) => item.keys.some((k) => blob.includes(k)) || item.urls.some((u) => blob.includes(u)));
   }
 
+  function isPlausibleUrl(url) {
+    try {
+      const parsed = new URL(url);
+      if (!/^https?:$/.test(parsed.protocol)) return false;
+      if (!parsed.hostname.includes(".")) return false;
+      if (/\.zip$/i.test(parsed.hostname)) return false;
+      if (!/[a-z]/i.test(parsed.hostname)) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function usefulUrl(rec) {
-    const urls = (rec.urls || []).filter((u) => /^https:\/\//.test(u) && !/doi\.org/.test(u));
+    const fieldUrls = extractUrls(rec.urlText || rec.url || "").filter(isPlausibleUrl);
+    const datasetField = fieldUrls.find((u) => !/doi\.org/.test(u)) || fieldUrls[0];
+    if (datasetField) return datasetField;
+    const datasetDoi = extractDois(rec.datasetDoi || "")[0] || extractDois(rec.urlText || "").find((d) => /zenodo|mendeley|figshare|physionet|hf\//.test(d));
+    if (datasetDoi) return "https://doi.org/" + datasetDoi;
+    const doiUrls = (rec.urls || []).filter((u) => isPlausibleUrl(u) && /doi\.org\/10\.(5281\/zenodo|17632|6084\/m9\.figshare|13026|57967\/hf)/.test(u));
+    if (doiUrls.length) return doiUrls[0];
+    const urls = (rec.urls || []).filter((u) => isPlausibleUrl(u) && !/doi\.org/.test(u) && !/github\.com/.test(u) && !/creativecommons\.org/.test(u) && !/pmc\.ncbi/.test(u));
     if (urls.length) return urls[0];
-    const doi = (rec.dois || [])[0];
+    const github = (rec.urls || []).find((u) => isPlausibleUrl(u) && /github\.com/.test(u));
+    if (github && /github/i.test(rec.database || "")) return github;
+    const doi = (rec.dois || []).find((d) => /zenodo|mendeley|figshare|physionet|hf\//.test(d));
     if (doi) return "https://doi.org/" + doi;
     return "";
   }
 
   function publicationUrl(rec) {
     if (rec.publicationUrl && /^https?:/i.test(rec.publicationUrl)) return rec.publicationUrl.trim();
-    const pubDoi = extractDois(rec.publicationDoi || "")[0];
+    const extraDoi = rec.extra && (rec.extra["associated article doi"] || rec.extra["associated publication"]);
+    const pubDoi = extractDois(rec.publicationDoi || "")[0] || extractDois(extraDoi || "")[0];
     if (pubDoi) return "https://doi.org/" + pubDoi;
     const dois = rec.dois || [];
     const paper = dois.find((d) => !/zenodo|mendeley|figshare|physionet|hf\//.test(d));
@@ -884,7 +927,7 @@
         tableName: t ? t.name : "",
         listName: l ? l.name : "",
         database: pickRicher(t && t.database, l && l.database),
-        urlText: pickRicher(t && t.url, l && l.url),
+        urlText: [t && t.url, l && l.url].filter(Boolean).join("\n"),
         yearText: pickRicher(t && t.year, l && l.year),
         countryText: (() => {
           const a = t && t.country;
@@ -922,7 +965,8 @@
         dois: unique([...(t ? t.dois : []), ...(l ? l.dois : [])]),
         publication: l && l.publication,
         publicationUrl: l && l.publicationUrl,
-        publicationDoi: l && l.publicationDoi,
+        publicationDoi: (l && l.publicationDoi) || (l && l.extra && l.extra["associated article doi"]) || "",
+        datasetDoi: (l && l.datasetDoi) || "",
         extra: (l && l.extra) || {},
         inTable: Boolean(t),
         inList: Boolean(l),
@@ -1025,7 +1069,7 @@
         databaseOriginal: merged.database,
         repository: normalizeRepository(merged.database + " " + merged.urlText),
         url: usefulUrl(merged),
-        urls: merged.urls.filter((u) => /^https:\/\//.test(u)),
+        urls: merged.urls.filter((u) => isPlausibleUrl(u)),
         dois: merged.dois,
         publicationUrl: publicationUrl(merged),
         year,

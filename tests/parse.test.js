@@ -112,6 +112,63 @@ test("a newly added Markdown entry appears automatically", () => {
   assert.ok(next.datasets.some((d) => d.name === "Example New Dataset" && d.imageCount === 120));
 });
 
+test("Romania training count is not replaced by the validation subset", () => {
+  const ro = catalogue.datasets.find((d) => /automating dental condition/i.test(d.name));
+  assert.equal(ro.imageCount, 1628);
+  assert.match(ro.imageCountNote, /180/);
+});
+
+test("paired radiograph counts are not labelled as cases", () => {
+  const multi = catalogue.datasets.find((d) => /multi-physician/i.test(d.name));
+  assert.equal(multi.imageCount, 443);
+  assert.equal(multi.imageUnit, "images");
+});
+
+test("COde keeps periapical radiographs as a modality", () => {
+  const code = catalogue.datasets.find((d) => /casangels/i.test(d.name));
+  assert.ok(code.modalities.includes("Periapical / intraoral radiograph"));
+});
+
+test("denture and artificial-tooth photographs are not classified as intraoral photographs", () => {
+  const film = catalogue.datasets.find((d) => /dentfilm/i.test(d.name));
+  const prep = catalogue.datasets.find((d) => /preclinical/i.test(d.name));
+  assert.deepEqual(film.modalities, ["Photograph of teeth or prostheses"]);
+  assert.deepEqual(prep.modalities, ["Photograph of teeth or prostheses"]);
+});
+
+test("Dual-Labeled is not treated as a data-use agreement", () => {
+  const dual = catalogue.datasets.find((d) => /dual-labell?ed/i.test(d.name));
+  assert.equal(dual.access, "Unknown");
+});
+
+test("paper licences are not copied onto GingivitisSeg or DOLCHID", () => {
+  const ging = catalogue.datasets.find((d) => /gingivitisseg/i.test(d.name));
+  const dol = catalogue.datasets.find((d) => /dolchid/i.test(d.name));
+  assert.equal(ging.licenseFamily, "Open / public (license unspecified)");
+  assert.equal(dol.licenseFamily, "Creative Commons (version unspecified)");
+});
+
+test("dataset links prefer the recorded repository over a publication DOI", () => {
+  const pulp = catalogue.datasets.find((d) => /pulp exposure/i.test(d.name));
+  const film = catalogue.datasets.find((d) => /dentfilm/i.test(d.name));
+  const prep = catalogue.datasets.find((d) => /preclinical/i.test(d.name));
+  assert.match(pulp.url, /figshare\.23930368/);
+  assert.match(film.url, /zenodo\.22813487/);
+  assert.match(prep.url, /27kp5jg4c3/);
+});
+
+test("placeholder dataset URLs are not published as source links", () => {
+  const vid = catalogue.datasets.find((d) => /vident/i.test(d.name));
+  assert.equal(vid.url, "");
+});
+
+test("incidental anatomy words do not create a surgery area", () => {
+  const views = catalogue.datasets.find((d) => /varying views/i.test(d.name));
+  const ging = catalogue.datasets.find((d) => /gingivitis image captioning/i.test(d.name));
+  assert.equal(views.clinicalAreas.includes("Oral and maxillofacial surgery"), false);
+  assert.equal(ging.clinicalAreas.includes("Oral and maxillofacial surgery"), false);
+});
+
 test("CSV export includes one row per dataset", () => {
   const csv = parser.toCsv(catalogue.datasets);
   const lines = csv.trim().split("\n");
