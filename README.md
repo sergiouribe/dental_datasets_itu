@@ -2,11 +2,30 @@
 
 This repository contains an editable version of the results of the ITU/WHO Global Initiative Oral Health (TG-OH) Group's review of public datasets for dental imaging AI.
 
-
+The public atlas is published at [https://sergiouribe.github.io/dental_datasets_itu/](https://sergiouribe.github.io/dental_datasets_itu/).
 
 We welcome contributions and feedback from the community. Please open an issue or submit a pull request if you have any suggestions or comments.
 
-**Note**: This repository is intended for _**collaborative**_ editing and review. 
+**Note**: This repository is intended for _**collaborative**_ editing and review.
+
+## Maintaining the atlas
+
+`AI_Dental_Datasets_List.md` is the source of truth. Edit that file only. Do not hand-edit generated website numbers.
+
+The atlas reads the Markdown in the browser. After a change reaches `main`, GitHub Pages republishes the file and the next page load shows the new or revised datasets.
+
+GitHub Pages currently publishes from the `main` branch, root folder. This repository includes `.nojekyll` and `404.html` so the atlas can replace the previous homepage without changing Pages settings.
+
+To check the catalogue locally:
+
+```bash
+npm test
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:4173/`. Deep links such as `/dataset/...` need the included `404.html` fallback on GitHub Pages.
+
+Ambiguous mappings are listed in [REVIEW.md](REVIEW.md). 
 
 
 ### Keywords
