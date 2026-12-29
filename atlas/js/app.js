@@ -394,7 +394,7 @@
     document.getElementById("app").innerHTML = `
       <section class="hero">
         <h1>Dental imaging datasets for AI</h1>
-        <p class="site-domain">dentaldataset.online</p>
+        <p class="site-domain">dentaldatasets.online</p>
         <div class="citation">
           <p class="cite-kicker">Online version of</p>
           <p class="cite-title">Publicly Available Dental Image Datasets for Artificial Intelligence</p>
