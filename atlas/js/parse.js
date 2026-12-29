@@ -519,6 +519,7 @@
     else if (/\bcc by 4\.0\b/.test(s) && !articleOnly) family = "CC BY";
     else if (/creative commons license|cc \(creative commons\)|cc \(standard mendeley\)/.test(s)) family = "Creative Commons (version unspecified)";
     else if (/open access|open license|open - freely|publicly available|open \(mendeley\)|publicly released|publicly available;/.test(s)) family = "Open / public (license unspecified)";
+    else if (/apache(?:\s+license)?\s*2\.0/.test(s)) family = "Apache 2.0";
     else family = "Other / see notes";
     if (restrictions.length && (family === "CC BY" || family === "Open / public (license unspecified)")) {
       family = "Restricted / custom";
@@ -540,7 +541,7 @@
     }
     if ((licenseInfo.restrictions || []).length) return "Public download with extra conditions";
     if (licenseInfo.family === "Unspecified" && /unknown/.test(s)) return "Unknown";
-    if (/open|public|cc by|creative commons|freely/.test(s)) return "Public download (check terms)";
+    if (/open|public|cc by|creative commons|freely|apache/.test(s)) return "Public download (check terms)";
     return "Unknown";
   }
 

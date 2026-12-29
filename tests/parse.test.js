@@ -8,12 +8,12 @@ const markdown = fs.readFileSync(path.join(__dirname, "..", "AI_Dental_Datasets_
 const catalogue = parser.parseCatalogue(markdown);
 
 test("parses TABLE and LIST sections", () => {
-  assert.equal(catalogue.tableRowCount, 53);
-  assert.equal(catalogue.listEntryCount, 51);
+  assert.equal(catalogue.tableRowCount, 54);
+  assert.equal(catalogue.listEntryCount, 52);
 });
 
 test("reconciles to a deduplicated catalogue and keeps table-only rows", () => {
-  assert.equal(catalogue.datasetCount, 52);
+  assert.equal(catalogue.datasetCount, 53);
   const names = catalogue.datasets.map((d) => d.name.toLowerCase());
   assert.equal(names.filter((n) => n.startsWith("collect:")).length, 1);
   assert.ok(catalogue.datasets.some((d) => /casangels|cOde: casangels/i.test(d.name) || d.slug.includes("casangels")));
@@ -108,7 +108,7 @@ test("a newly added Markdown entry appears automatically", () => {
   lines.splice(lastTable + 1, 0, extra.trim());
   const withTable = lines.join("\n");
   const next = parser.parseCatalogue(withTable);
-  assert.equal(next.datasetCount, 53);
+  assert.equal(next.datasetCount, 54);
   assert.ok(next.datasets.some((d) => d.name === "Example New Dataset" && d.imageCount === 120));
 });
 
@@ -167,6 +167,28 @@ test("incidental anatomy words do not create a surgery area", () => {
   const ging = catalogue.datasets.find((d) => /gingivitis image captioning/i.test(d.name));
   assert.equal(views.clinicalAreas.includes("Oral and maxillofacial surgery"), false);
   assert.equal(ging.clinicalAreas.includes("Oral and maxillofacial surgery"), false);
+});
+
+test("zaidpy oral cancer dataset is one record with documented fields", () => {
+  const hits = catalogue.datasets.filter((d) => /zaidpy\/oral-cancer-dataset/i.test(d.url + " " + d.urls.join(" ")));
+  assert.equal(hits.length, 1);
+  const d = hits[0];
+  assert.equal(d.inTable, true);
+  assert.equal(d.inList, true);
+  assert.equal(d.imageCount, 950);
+  assert.equal(d.imageUnit, "images");
+  assert.equal(d.countryUnknown, true);
+  assert.deepEqual(d.modalities, ["Other / unspecified imaging"]);
+  assert.ok(d.clinicalAreas.includes("Oral pathology"));
+  assert.ok(d.annotations.includes("Image- or region-level label"));
+  assert.equal(d.licenseFamily, "Apache 2.0");
+  assert.equal(d.licenseOriginal, "Apache 2.0");
+  assert.equal(d.access, "Public download (check terms)");
+  assert.equal(d.year, 2024);
+  assert.match(d.notes, /[Pp]rovenance is undocumented/);
+  const lips = catalogue.datasets.filter((x) => /oral cancer \(lips and tongue\)/i.test(x.name));
+  assert.equal(lips.length, 1);
+  assert.notEqual(lips[0].slug, d.slug);
 });
 
 test("CSV export includes one row per dataset", () => {
