@@ -5,6 +5,8 @@
     filtered: [],
     mapMetric: "datasets",
     compare: [],
+    openSlug: "",
+    scrollTo: "",
   };
 
   const FILTER_KEYS = [
@@ -78,10 +80,9 @@
     FILTER_KEYS.forEach((k) => {
       if (filters[k]) params.set(k, filters[k]);
     });
-    const route = currentRoute();
-    const page = route.parts[0] || "";
-    const path = page && page !== "index.html" ? page + (route.parts[1] ? "/" + route.parts[1] : "") : "";
-    history.replaceState({}, "", href(path, params));
+    if (state.openSlug) params.set("dataset", state.openSlug);
+    if (state.compare.length) params.set("compare", state.compare.join(","));
+    history.replaceState({}, "", href("", params));
   }
 
   function matches(dataset, filters) {
@@ -295,7 +296,10 @@
         const id = String(d.id).padStart(3, "0");
         const s = stats.get(id) || stats.get(String(Number(d.id)));
         if (!s) return;
-          go("country/" + s.country.iso, currentRoute().params);
+          const filters = readFilters(currentRoute().params);
+        filters.country = s.country.iso;
+        writeFilters(filters);
+        render();
       })
       .append("title")
       .text((d) => {
@@ -322,7 +326,10 @@
         .attr("stroke-width", 0.8)
         .style("cursor", "pointer")
         .on("click", () => {
-          go("country/" + s.country.iso, currentRoute().params);
+          const filters = readFilters(currentRoute().params);
+        filters.country = s.country.iso;
+        writeFilters(filters);
+        render();
         })
         .append("title")
         .text(s.country.name);
@@ -354,7 +361,7 @@
     const countries = d.countryUnknown ? "Unknown country" : d.countries.map((c) => c.name).join(", ");
     const count = d.imageCount == null ? "Image count unknown" : `${d.imageCount.toLocaleString()} ${d.imageUnit}`;
     return `<article class="result-card">
-      <h3><a href="${href("dataset/" + d.slug)}">${escapeHtml(d.name)}</a></h3>
+      <h3><button class="linkish" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button></h3>
       <div class="meta">
         <span>${escapeHtml(countries)}</span>
         <span>${d.year || "Year unknown"}</span>
@@ -373,6 +380,7 @@
         const slug = btn.getAttribute("data-compare");
         if (state.compare.includes(slug)) state.compare = state.compare.filter((s) => s !== slug);
         else if (state.compare.length < 4) state.compare.push(slug);
+        writeFilters(readFilters(currentRoute().params));
         render();
       });
     });
@@ -430,7 +438,7 @@
             </div>
             <h3>Unknown country</h3>
             <div class="unknown-list">
-              ${unknown.map((d) => `<div><a href="${href("dataset/" + d.slug)}">${escapeHtml(d.name)}</a></div>`).join("") || "<p>None in this view.</p>"}
+              ${unknown.map((d) => `<div><button class="linkish" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button></div>`).join("") || "<p>None in this view.</p>"}
             </div>
           </section>
           <div class="charts">
@@ -439,15 +447,56 @@
             ${renderBars("Licence family", countBy(filtered, (d) => d.licenseFamily))}
             ${renderBars("Metadata completeness", [["Mean completeness", completeness], ["Datasets missing an image count", filtered.filter((d) => d.imageCount == null).length], ["Datasets missing a country", unknown.length]])}
           </div>
-          <section class="section">
+          <section class="section" id="results-anchor">
             <div class="toolbar">
               <h2>Datasets</h2>
-              <a class="btn btn-primary" href="${href("compare")}${state.compare.length ? "?ids=" + state.compare.join(",") : ""}">Compare selected (${state.compare.length})</a>
+              <button class="btn btn-primary" type="button" id="show-compare">Compare selected (${state.compare.length})</button>
             </div>
             <div class="results">${filtered.map((d) => datasetCard(d)).join("") || "<p>No datasets match these filters.</p>"}</div>
           </section>
+          <section class="panel" id="compare">
+            <h2>Compare</h2>
+            ${compareMarkup()}
+          </section>
+          <section class="panel" id="methods">
+            <h2>Methods</h2>
+            <p>The 2024 study searched journals, preprints, repositories, and imaging challenges for publicly available dental image collections, and kept datasets with more than 50 images. It then recorded where the images came from, how large the collections were, and how completely the metadata and annotations were described. This catalogue continues to be updated as further public datasets are added. More detail is in the <a href="https://doi.org/10.1177/00220345241272052">original publication</a>.</p>
+            <p class="download-row">
+              <button class="btn" type="button" id="dl-csv">Download CSV</button>
+              <button class="btn" type="button" id="dl-json">Download JSON</button>
+              <a href="${BASE}AI_Dental_Datasets_List.md">Source Markdown</a>
+            </p>
+          </section>
+          <section class="panel" id="cite">
+            <h2>Cite</h2>
+            <p>Uribe, S.E., Issa, J., Sohrabniya, F. &amp; Schwendicke, F., 2026. Publicly Available Dental Image Datasets for Artificial Intelligence. https://github.com/sergiouribe/dental_datasets_itu</p>
+            <p>Uribe SE, Issa J, Sohrabniya F, et al. Publicly Available Dental Image Datasets for Artificial Intelligence. Journal of Dental Research. 2024;103(13):1365-1374. doi:10.1177/00220345241272052</p>
+            <details>
+              <summary>BibTeX</summary>
+              <pre>@article{Uribe2026,
+  title={Publicly Available Dental Image Datasets for Artificial Intelligence},
+  author={Sergio E. Uribe, Julien Issa, Fatemeh Sohrabniya and Falk Schwendicke},
+  year={2026},
+  url={https://github.com/sergiouribe/dental_datasets_itu}
+}
+
+@article{doi:10.1177/00220345241272052,
+  author = {S.E. Uribe and J. Issa and F. Sohrabniya and A. Denny and N.N. Kim and A.F. Dayo and A. Chaurasia and A. Sofi-Mahmudi and M. Büttner and F. Schwendicke},
+  title = {Publicly Available Dental Image Datasets for Artificial Intelligence},
+  journal = {Journal of Dental Research},
+  volume = {103},
+  number = {13},
+  pages = {1365-1374},
+  year = {2024},
+  doi = {10.1177/00220345241272052},
+  url = {https://doi.org/10.1177/00220345241272052}
+}</pre>
+            </details>
+            <p>The catalogue is part of the ITU/WHO Global Initiative Oral Health review of public dental imaging datasets. Protocol: <a href="https://osf.io/mf897/">https://osf.io/mf897/</a>.</p>
+          </section>
         </div>
-      </div>`;
+      </div>
+      ${detailDialog()}`;
     bindFilters();
     bindCompareButtons();
     bindEmail();
@@ -461,10 +510,22 @@
     };
     document.querySelectorAll("[data-country]").forEach((btn) => {
       btn.onclick = () => {
-        go("country/" + btn.getAttribute("data-country"), currentRoute().params);
+        const filters = readFilters(currentRoute().params);
+        filters.country = btn.getAttribute("data-country");
+        writeFilters(filters);
+        render();
+        document.getElementById("results-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" });
       };
     });
+    bindDownloads();
+    bindOpenButtons();
+    const compareBtn = document.getElementById("show-compare");
+    if (compareBtn) compareBtn.onclick = () => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth" });
     drawMap(filtered);
+    if (state.scrollTo) {
+      document.getElementById(state.scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      state.scrollTo = "";
+    }
   }
 
   function field(label, value) {
@@ -650,17 +711,136 @@
       </div>`;
   }
 
-  function render() {
-    if (!state.catalogue) return;
+  function absorbLegacyRoute() {
     const route = currentRoute();
     const page = route.parts[0] || "";
-    if (page === "dataset" && route.parts[1]) renderDataset(route.parts[1]);
-    else if (page === "country" && route.parts[1]) renderCountry(route.parts[1].toUpperCase());
-    else if (page === "methods") renderMethods();
-    else if (page === "downloads") renderDownloads();
-    else if (page === "cite") renderCite();
-    else if (page === "compare") renderCompare();
-    else renderHome();
+    if (!page || page === "index.html") {
+      state.openSlug = route.params.get("dataset") || state.openSlug;
+      const compare = route.params.get("compare");
+      if (compare) state.compare = compare.split(",").filter(Boolean).slice(0, 4);
+      return;
+    }
+    const params = route.params;
+    if (page === "dataset" && route.parts[1]) state.openSlug = route.parts[1];
+    if (page === "country" && route.parts[1]) params.set("country", route.parts[1].toUpperCase());
+    if (page === "compare" && params.get("ids")) state.compare = params.get("ids").split(",").filter(Boolean).slice(0, 4);
+    if (page === "methods" || page === "downloads") state.scrollTo = "methods";
+    if (page === "cite") state.scrollTo = "cite";
+    if (page === "compare") state.scrollTo = "compare";
+    const clean = new URLSearchParams();
+    FILTER_KEYS.forEach((k) => {
+      if (params.get(k)) clean.set(k, params.get(k));
+    });
+    if (state.openSlug) clean.set("dataset", state.openSlug);
+    if (state.compare.length) clean.set("compare", state.compare.join(","));
+    history.replaceState({}, "", href("", clean));
+  }
+
+  function compareMarkup() {
+    const rows = state.compare.map((id) => state.catalogue.datasets.find((d) => d.slug === id)).filter(Boolean);
+    if (!rows.length) return "<p>Select up to four datasets to compare them here.</p>";
+    const fields = [
+      ["Year", (d) => d.yearText || d.year],
+      ["Country", (d) => d.countryOriginal],
+      ["Modality", (d) => d.modalityOriginal],
+      ["Clinical areas", (d) => d.clinicalAreas.join(", ")],
+      ["Annotation", (d) => d.annotationOriginal],
+      ["Licence", (d) => d.licenseOriginal],
+      ["Access", (d) => d.access],
+      ["Count used", (d) => (d.imageCount == null ? "Unknown" : d.imageCount + " " + d.imageUnit)],
+      ["Repository", (d) => d.repository.join(", ")],
+    ];
+    return `<table class="compare-table"><thead><tr><th>Field</th>${rows
+      .map((d) => `<th><button class="linkish" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button></th>`)
+      .join("")}</tr></thead><tbody>${fields
+      .map(([label, fn]) => `<tr><th>${label}</th>${rows.map((d) => `<td>${escapeHtml(fn(d) || "Unknown")}</td>`).join("")}</tr>`)
+      .join("")}</tbody></table>`;
+  }
+
+  function detailDialog() {
+    if (!state.openSlug) return "";
+    const d = state.catalogue.datasets.find((x) => x.slug === state.openSlug);
+    if (!d) return `<div class="dialog-backdrop" id="detail-dialog"><div class="panel dialog"><p>No dataset matches this address.</p><button class="btn" type="button" id="close-detail">Close</button></div></div>`;
+    return `<div class="dialog-backdrop" id="detail-dialog">
+      <article class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <p><button class="btn" type="button" id="close-detail">Close</button></p>
+        <h2 id="detail-title">${escapeHtml(d.name)}</h2>
+        ${d.study2024 ? '<p><span class="badge">Included in the 2024 Journal of Dental Research study</span></p>' : ""}
+        <p>${escapeHtml(d.purpose || "Purpose not recorded.")}</p>
+        <p>
+          ${d.url ? `<a class="btn btn-primary" href="${escapeHtml(d.url)}" rel="noopener">Dataset source</a>` : ""}
+          ${d.publicationUrl ? `<a class="btn" href="${escapeHtml(d.publicationUrl)}" rel="noopener">Publication</a>` : ""}
+          <button class="btn" type="button" data-compare="${escapeHtml(d.slug)}">Add to comparison</button>
+        </p>
+        <dl class="card-grid">
+          ${field("Also recorded as", [d.tableName, d.listName].filter((x, i, a) => x && a.indexOf(x) === i).join(" · "))}
+          ${field("Year", d.yearText || d.year)}
+          ${field("Country, as recorded", d.countryOriginal)}
+          ${field("Mapped countries", d.countryUnknown ? "Unknown" : d.countries.map((c) => c.name).join(", "))}
+          ${field("Repository", d.repository)}
+          ${field("Database, as recorded", d.databaseOriginal)}
+          ${field("DOI", d.dois)}
+          ${field("Imaging modality, as recorded", d.modalityOriginal)}
+          ${field("Modality filters", d.modalities)}
+          ${field("Clinical areas", d.clinicalAreas)}
+          ${field("Annotation, as recorded", d.annotationOriginal)}
+          ${field("Annotation filters", d.annotations)}
+          ${field("Licence, as recorded", d.licenseOriginal)}
+          ${field("Licence family", d.licenseFamily)}
+          ${field("Access", d.access)}
+          ${field("Restrictions noted", d.licenseRestrictions)}
+          ${field("Images and resolutions, as recorded", d.imagesOriginal)}
+          ${field("Numeric count used", d.imageCount == null ? "Unknown" : `${d.imageCount} ${d.imageUnit}`)}
+          ${field("Counting note", d.imageCountNote)}
+          ${field("File formats", d.formatsOriginal)}
+          ${field("Annotators", d.annotators)}
+          ${field("Source of acquisition", d.source)}
+          ${field("Equipment", d.equipment)}
+          ${field("Example files", d.examples)}
+        </dl>
+        ${d.notes ? `<h3>Notes</h3><pre style="white-space:pre-wrap;font:inherit">${escapeHtml(d.notes)}</pre>` : ""}
+      </article>
+    </div>`;
+  }
+
+  function bindOpenButtons() {
+    document.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.openSlug = btn.getAttribute("data-open");
+        writeFilters(readFilters(currentRoute().params));
+        render();
+      });
+    });
+    const close = document.getElementById("close-detail");
+    const backdrop = document.getElementById("detail-dialog");
+    const shut = () => {
+      state.openSlug = "";
+      writeFilters(readFilters(currentRoute().params));
+      render();
+    };
+    if (close) close.onclick = shut;
+    if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) shut(); });
+  }
+
+  function bindDownloads() {
+    const save = (name, text, type) => {
+      const blob = new Blob([text], { type });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    const csv = document.getElementById("dl-csv");
+    const json = document.getElementById("dl-json");
+    if (csv) csv.onclick = () => save("dental-ai-datasets.csv", Parser.toCsv(state.catalogue.datasets), "text/csv");
+    if (json) json.onclick = () => save("dental-ai-datasets.json", JSON.stringify(state.catalogue.datasets, null, 2), "application/json");
+  }
+
+  function render() {
+    if (!state.catalogue) return;
+    absorbLegacyRoute();
+    renderHome();
   }
 
   function contactAddress() {
@@ -688,10 +868,9 @@
     const url = new URL(a.href);
     if (!url.pathname.startsWith(BASE) && url.pathname !== BASE.slice(0, -1)) return;
     if (/\.(md|csv|json|png|jpg)$/i.test(url.pathname)) return;
+    if (url.pathname.replace(/\/+$/, "") === BASE.replace(/\/+$/, "") || url.pathname === BASE) return;
     e.preventDefault();
-    let next = url.pathname + url.search;
-    if (a.id === "nav-compare" && state.compare.length) next = href("compare") + "?ids=" + state.compare.join(",");
-    history.pushState({}, "", next);
+    history.pushState({}, "", BASE + url.search);
     render();
   });
 
