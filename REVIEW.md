@@ -4,8 +4,8 @@ This note lists source ambiguities and conflicts. The Markdown catalogue was lef
 
 ## Catalogue shape
 
-- TABLE has 53 rows, including a repeated COLLECT row. LIST has 51 entries, including a repeated COLLECT entry.
-- After matching and deduplication the atlas holds **52 datasets**.
+- TABLE has 54 rows, including a repeated COLLECT row. LIST has 52 entries, including a repeated COLLECT entry.
+- After matching and deduplication the atlas holds **53 datasets**.
 - TABLE-only: COde (Casangels) and the multi-physician Figshare clinical dataset. Both are kept.
 - Dual-labeled dataset: TABLE and LIST use different names, and both recorded URLs are placeholders rather than working links.
 
@@ -31,7 +31,7 @@ This note lists source ambiguities and conflicts. The Markdown catalogue was lef
 
 ## Countries
 
-- TK_Tooth_Number_Code and the dual-labeled dataset have no usable country.
+- TK_Tooth_Number_Code, the dual-labeled dataset, and ORAL CANCER DATASET (zaidpy) have no usable country. The Kaggle oral-cancer record does not document provenance, and the uploader name was not used to infer a country.
 - DentUnity names the UAE as the authors’ location and says the upstream clinical sources are undocumented.
 - Pulp Exposure and 3DTeethSeg are multi-country. Each country page lists the dataset in full. Global totals count it once. Image maps add the full count to each listed country because the Markdown does not split images by country.
 
