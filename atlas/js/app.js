@@ -410,7 +410,8 @@
           <p>J Dent Res. 2024 Dec;103(13):1365-1374. Epub 2024 Oct 18.</p>
           <p>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39422586/">39422586</a> · PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11633071/">PMC11633071</a> · DOI: <a href="https://doi.org/10.1177/00220345241272052">10.1177/00220345241272052</a></p>
         </div>
-        <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn" type="button" id="reveal-email">Show email</button></p>
+        <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn reveal-email" type="button" id="reveal-email-top">Show email</button></p>
+        <p class="jump-links"><a href="${location.search}#methods">Methods</a> · <a href="${location.search}#cite">Cite and contact</a></p>
         <div class="stats">
           <div class="stat"><b>${totals.datasets}</b><span>Datasets in this view</span></div>
           <div class="stat"><b>${totals.countries}</b><span>Countries with a mapped dataset</span></div>
@@ -463,7 +464,7 @@
             <p>The 2024 study searched journals, preprints, repositories, and imaging challenges for publicly available dental image collections, and kept datasets with more than 50 images. It then recorded where the images came from, how large the collections were, and how completely the metadata and annotations were described. This catalogue continues to be updated as further public datasets are added. More detail is in the <a href="https://doi.org/10.1177/00220345241272052">original publication</a>.</p>
           </section>
           <section class="panel" id="cite">
-            <h2>Cite</h2>
+            <h2>Cite and contact</h2>
             <p>Uribe SE, Issa J, Sohrabniya F, et al. Publicly Available Dental Image Datasets for Artificial Intelligence. Journal of Dental Research. 2024;103(13):1365-1374. doi:10.1177/00220345241272052</p>
             <details>
               <summary>BibTeX</summary>
@@ -480,6 +481,7 @@
 }</pre>
             </details>
             <p>The catalogue is part of the ITU/WHO Global Initiative Oral Health review of public dental imaging datasets. Protocol: <a href="https://osf.io/mf897/">https://osf.io/mf897/</a>.</p>
+            <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn reveal-email" type="button" id="reveal-email-bottom">Show email</button></p>
           </section>
         </div>
       </div>
@@ -507,11 +509,13 @@
     bindOpenButtons();
     const compareBtn = document.getElementById("show-compare");
     if (compareBtn) compareBtn.onclick = () => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth" });
-    drawMap(filtered);
-    if (state.scrollTo) {
-      document.getElementById(state.scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      state.scrollTo = "";
-    }
+    const hashTarget = (location.hash || "").replace(/^#/, "");
+    const target = state.scrollTo || (hashTarget === "methods" || hashTarget === "cite" ? hashTarget : "");
+    state.scrollTo = "";
+    drawMap(filtered).then(() => {
+      const el = target && document.getElementById(target);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 12, behavior: "auto" });
+    });
   }
 
   function field(label, value) {
@@ -738,14 +742,14 @@
   }
 
   function bindEmail() {
-    const btn = document.getElementById("reveal-email");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const addr = contactAddress();
-      const link = document.createElement("a");
-      link.href = "mailto:" + addr;
-      link.textContent = addr;
-      btn.replaceWith(link);
+    document.querySelectorAll(".reveal-email").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const addr = contactAddress();
+        const link = document.createElement("a");
+        link.href = "mailto:" + addr;
+        link.textContent = addr;
+        btn.replaceWith(link);
+      });
     });
   }
 
@@ -756,6 +760,14 @@
     const url = new URL(a.href);
     if (!url.pathname.startsWith(BASE) && url.pathname !== BASE.slice(0, -1)) return;
     if (/\.(md|csv|json|png|jpg)$/i.test(url.pathname)) return;
+    if (a.matches(".jump-links a")) {
+      e.preventDefault();
+      const id = url.hash.replace(/^#/, "");
+      history.replaceState({}, "", location.pathname + location.search + "#" + id);
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 12, behavior: "auto" });
+      return;
+    }
     if (url.pathname.replace(/\/+$/, "") === BASE.replace(/\/+$/, "") || url.pathname === BASE) return;
     e.preventDefault();
     history.pushState({}, "", BASE + url.search);

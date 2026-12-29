@@ -95,6 +95,8 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
 .cite-kicker { font-weight: 700; color: var(--ink); }
 .cite-title { color: var(--ink); font-weight: 650; }
 .contact-line { margin: 0.8rem 0 0; }
+.jump-links { margin: 0.45rem 0 0; }
+#methods, #cite { scroll-margin-top: 1rem; }
 .stat span[title] { cursor: help; border-bottom: 1px dotted var(--ink-soft); }
 .linkish {
   background: none;
