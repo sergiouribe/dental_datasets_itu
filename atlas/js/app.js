@@ -83,6 +83,17 @@
     if (state.openSlug) params.set("dataset", state.openSlug);
     if (state.compare.length) params.set("compare", state.compare.join(","));
     history.replaceState({}, "", href("", params));
+    syncJumpLinks();
+  }
+
+  function jumpHref(id) {
+    return location.pathname + location.search + "#" + id;
+  }
+
+  function syncJumpLinks() {
+    document.querySelectorAll("nav a[data-jump]").forEach((a) => {
+      a.setAttribute("href", jumpHref(a.getAttribute("data-jump")));
+    });
   }
 
   function matches(dataset, filters) {
@@ -169,7 +180,7 @@
   }
 
   function setNav(page) {
-    document.querySelectorAll("nav a").forEach((a) => {
+    document.querySelectorAll("nav a[data-link]").forEach((a) => {
       a.setAttribute("aria-current", a.dataset.link === page ? "page" : "false");
     });
   }
@@ -411,7 +422,6 @@
           <p>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39422586/">39422586</a> · PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11633071/">PMC11633071</a> · DOI: <a href="https://doi.org/10.1177/00220345241272052">10.1177/00220345241272052</a></p>
         </div>
         <p class="contact-line">Contact: <a href="https://www.sergiouri.be/">sergiouri.be</a> · <button class="btn reveal-email" type="button" id="reveal-email-top">Show email</button></p>
-        <p class="jump-links"><a href="${location.search}#methods">Methods</a> · <a href="${location.search}#cite">Cite and contact</a></p>
         <div class="stats">
           <div class="stat"><b>${totals.datasets}</b><span>Datasets in this view</span></div>
           <div class="stat"><b>${totals.countries}</b><span>Countries with a mapped dataset</span></div>
@@ -489,6 +499,7 @@
     bindFilters();
     bindCompareButtons();
     bindEmail();
+    syncJumpLinks();
     document.getElementById("metric-datasets").onclick = () => {
       state.mapMetric = "datasets";
       render();
@@ -753,6 +764,7 @@
     });
   }
 
+  syncJumpLinks();
   window.addEventListener("popstate", render);
   document.body.addEventListener("click", (e) => {
     const a = e.target.closest("a");
@@ -760,10 +772,11 @@
     const url = new URL(a.href);
     if (!url.pathname.startsWith(BASE) && url.pathname !== BASE.slice(0, -1)) return;
     if (/\.(md|csv|json|png|jpg)$/i.test(url.pathname)) return;
-    if (a.matches(".jump-links a")) {
+    if (a.matches("a[data-jump]")) {
       e.preventDefault();
-      const id = url.hash.replace(/^#/, "");
-      history.replaceState({}, "", location.pathname + location.search + "#" + id);
+      const id = a.getAttribute("data-jump");
+      history.replaceState({}, "", jumpHref(id));
+      syncJumpLinks();
       const el = document.getElementById(id);
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 12, behavior: "auto" });
       return;

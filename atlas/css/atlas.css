@@ -95,7 +95,6 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
 .cite-kicker { font-weight: 700; color: var(--ink); }
 .cite-title { color: var(--ink); font-weight: 650; }
 .contact-line { margin: 0.8rem 0 0; }
-.jump-links { margin: 0.45rem 0 0; }
 #methods, #cite { scroll-margin-top: 1rem; }
 .stat span[title] { cursor: help; border-bottom: 1px dotted var(--ink-soft); }
 .linkish {
@@ -268,6 +267,7 @@ input[type="search"], select, input[type="text"] {
   #map { min-height: 240px; }
   .country-list, .unknown-list { columns: 1; }
   .header-inner { flex-direction: column; align-items: flex-start; }
+  nav.jump-links { width: 100%; }
   .bar-row { grid-template-columns: 8rem 1fr 2.2rem; }
   .hero { padding-top: 1rem; }
   .hero h1 { font-size: 1.85rem; }
