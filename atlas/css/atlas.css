@@ -74,7 +74,6 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
   border-color: var(--ink-soft);
 }
 .btn-primary:hover { background: var(--ink); color: #fff; }
-.btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
 
 .hero { padding: 2rem 0 1rem; }
 .hero h1 {
@@ -119,7 +118,6 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
   z-index: 30;
 }
 .dialog { width: min(920px, 100%); }
-.download-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 #methods, #cite, #compare { margin-top: 1rem; }
 .stats {
   display: grid;

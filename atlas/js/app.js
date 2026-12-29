@@ -461,26 +461,13 @@
           <section class="panel" id="methods">
             <h2>Methods</h2>
             <p>The 2024 study searched journals, preprints, repositories, and imaging challenges for publicly available dental image collections, and kept datasets with more than 50 images. It then recorded where the images came from, how large the collections were, and how completely the metadata and annotations were described. This catalogue continues to be updated as further public datasets are added. More detail is in the <a href="https://doi.org/10.1177/00220345241272052">original publication</a>.</p>
-            <p class="download-row">
-              <button class="btn" type="button" id="dl-csv">Download CSV</button>
-              <button class="btn" type="button" id="dl-json">Download JSON</button>
-              <a href="${BASE}AI_Dental_Datasets_List.md">Source Markdown</a>
-            </p>
           </section>
           <section class="panel" id="cite">
             <h2>Cite</h2>
-            <p>Uribe, S.E., Issa, J., Sohrabniya, F. &amp; Schwendicke, F., 2026. Publicly Available Dental Image Datasets for Artificial Intelligence. https://github.com/sergiouribe/dental_datasets_itu</p>
             <p>Uribe SE, Issa J, Sohrabniya F, et al. Publicly Available Dental Image Datasets for Artificial Intelligence. Journal of Dental Research. 2024;103(13):1365-1374. doi:10.1177/00220345241272052</p>
             <details>
               <summary>BibTeX</summary>
-              <pre>@article{Uribe2026,
-  title={Publicly Available Dental Image Datasets for Artificial Intelligence},
-  author={Sergio E. Uribe, Julien Issa, Fatemeh Sohrabniya and Falk Schwendicke},
-  year={2026},
-  url={https://github.com/sergiouribe/dental_datasets_itu}
-}
-
-@article{doi:10.1177/00220345241272052,
+              <pre>@article{doi:10.1177/00220345241272052,
   author = {S.E. Uribe and J. Issa and F. Sohrabniya and A. Denny and N.N. Kim and A.F. Dayo and A. Chaurasia and A. Sofi-Mahmudi and M. Büttner and F. Schwendicke},
   title = {Publicly Available Dental Image Datasets for Artificial Intelligence},
   journal = {Journal of Dental Research},
@@ -517,7 +504,6 @@
         document.getElementById("results-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" });
       };
     });
-    bindDownloads();
     bindOpenButtons();
     const compareBtn = document.getElementById("show-compare");
     if (compareBtn) compareBtn.onclick = () => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth" });
@@ -626,89 +612,6 @@
           </tbody></table>`
           : "<p>No datasets selected yet.</p>"
       }`;
-  }
-
-  function renderMethods() {
-    setNav("methods");
-    document.getElementById("status").textContent = "";
-    document.getElementById("app").innerHTML = `
-      <h1>Methods and sources</h1>
-      <p class="lede">This atlas is a reading of <code>AI_Dental_Datasets_List.md</code>. Maintainers edit that file. The site parses it when a page loads, so a new Markdown entry appears without a separate data build.</p>
-      <div class="panel">
-        <h2>Provenance</h2>
-        <p>The catalogue began with the ITU/WHO Global Initiative Oral Health review and the 2024 Journal of Dental Research study by Uribe and colleagues. Later rows were added to the same Markdown file. The published paper is cited and linked; its wording is not reproduced here.</p>
-        <h2>Reconciliation</h2>
-        <p>The file has a TABLE section and a LIST section. Rows are matched by URL, DOI, and name. Duplicate COLLECT rows are merged. Entries found in only one section are kept. Original wording stays on each dataset card.</p>
-        <h2>Normalization</h2>
-        <p>Filter labels group equivalent phrases, for example orthopantomogram and panoramic radiograph. A dataset may carry several modalities, areas, annotations, repositories, or formats. Clinical areas are derived from the recorded purpose and annotations. Where a 2024-study dataset clearly matches an area used in that paper, that area is included.</p>
-        <h2>Counting</h2>
-        <p>A numeric count is taken only when the Markdown records one. Original images are preferred to augmented images. Alternate file versions of the same images are not added together. When a record separates a training set from an external validation set, the training count is used and the validation count is not added. Frames, patches, teeth, and cases keep their recorded unit. If the text gives only a resolution, the count stays unknown. The 2024 paper’s image totals are not copied in to fill gaps.</p>
-        <h2>Countries and images</h2>
-        <p>Each dataset is shown under every country named in the record. Global totals count the dataset once. On the image map, the dataset’s count is added in full to each listed country, because the Markdown does not split images by country. Datasets with unknown country are listed separately and are not drawn on the map.</p>
-        <h2>Licences</h2>
-        <p>An article licence is not treated as the dataset licence. If the record adds a non-commercial agreement, application step, or similar restriction, the dataset is not shown as unrestricted CC BY.</p>
-        <h2>Map</h2>
-        <p>Country shapes come from Natural Earth. The borders do not express an opinion on the legal status of any territory. Small countries can also be opened from the country list.</p>
-      </div>`;
-  }
-
-  function renderDownloads() {
-    setNav("downloads");
-    const csv = Parser.toCsv(state.catalogue.datasets);
-    const json = JSON.stringify(state.catalogue.datasets, null, 2);
-    document.getElementById("status").textContent = "";
-    document.getElementById("app").innerHTML = `
-      <h1>Downloads</h1>
-      <p class="lede">These files are generated from the current Markdown catalogue in your browser.</p>
-      <p>
-        <button class="btn btn-primary" id="dl-csv" type="button">Download CSV</button>
-        <button class="btn btn-teal" id="dl-json" type="button">Download JSON</button>
-        <a class="btn" href="${BASE}AI_Dental_Datasets_List.md">Source Markdown</a>
-      </p>
-      <p><a href="https://github.com/sergiouribe/dental_datasets_itu/issues/new?title=Suggest%20a%20dataset">Suggest a dataset</a> ·
-      <a href="https://github.com/sergiouribe/dental_datasets_itu/issues/new?title=Report%20an%20error">Report an error</a></p>`;
-    const save = (name, text, type) => {
-      const blob = new Blob([text], { type });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    };
-    document.getElementById("dl-csv").onclick = () => save("dental-ai-datasets.csv", csv, "text/csv");
-    document.getElementById("dl-json").onclick = () => save("dental-ai-datasets.json", json, "application/json");
-  }
-
-  function renderCite() {
-    setNav("cite");
-    document.getElementById("status").textContent = "";
-    document.getElementById("app").innerHTML = `
-      <h1>Cite this atlas</h1>
-      <div class="panel">
-        <h2>Repository</h2>
-        <p>Uribe, S.E., Issa, J., Sohrabniya, F. &amp; Schwendicke, F., 2026. Publicly Available Dental Image Datasets for Artificial Intelligence. https://github.com/sergiouribe/dental_datasets_itu</p>
-        <pre>@article{Uribe2026,
-  title={Publicly Available Dental Image Datasets for Artificial Intelligence},
-  author={Sergio E. Uribe, Julien Issa, Fatemeh Sohrabniya and Falk Schwendicke},
-  year={2026},
-  url={https://github.com/sergiouribe/dental_datasets_itu}
-}</pre>
-        <h2>Published paper</h2>
-        <p>Uribe SE, Issa J, Sohrabniya F, et al. Publicly Available Dental Image Datasets for Artificial Intelligence. Journal of Dental Research. 2024;103(13):1365-1374. doi:10.1177/00220345241272052</p>
-        <p><a href="https://doi.org/10.1177/00220345241272052">https://doi.org/10.1177/00220345241272052</a></p>
-        <pre>@article{doi:10.1177/00220345241272052,
-  author = {S.E. Uribe and J. Issa and F. Sohrabniya and A. Denny and N.N. Kim and A.F. Dayo and A. Chaurasia and A. Sofi-Mahmudi and M. Büttner and F. Schwendicke},
-  title = {Publicly Available Dental Image Datasets for Artificial Intelligence},
-  journal = {Journal of Dental Research},
-  volume = {103},
-  number = {13},
-  pages = {1365-1374},
-  year = {2024},
-  doi = {10.1177/00220345241272052},
-  url = {https://doi.org/10.1177/00220345241272052}
-}</pre>
-        <p>The catalogue is part of the ITU/WHO Global Initiative Oral Health review of public dental imaging datasets. Protocol: <a href="https://osf.io/mf897/">https://osf.io/mf897/</a>.</p>
-      </div>`;
   }
 
   function absorbLegacyRoute() {
@@ -820,21 +723,6 @@
     };
     if (close) close.onclick = shut;
     if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) shut(); });
-  }
-
-  function bindDownloads() {
-    const save = (name, text, type) => {
-      const blob = new Blob([text], { type });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    };
-    const csv = document.getElementById("dl-csv");
-    const json = document.getElementById("dl-json");
-    if (csv) csv.onclick = () => save("dental-ai-datasets.csv", Parser.toCsv(state.catalogue.datasets), "text/csv");
-    if (json) json.onclick = () => save("dental-ai-datasets.json", JSON.stringify(state.catalogue.datasets, null, 2), "application/json");
   }
 
   function render() {
