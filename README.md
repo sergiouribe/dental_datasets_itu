@@ -23,7 +23,7 @@ npm test
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:4173/`. Deep links such as `/dataset/...` need the included `404.html` fallback on GitHub Pages.
+Then open `http://127.0.0.1:4173/`. The atlas is a single page. Older links such as `/dataset/...`, `/country/...`, `/methods`, `/cite`, `/downloads`, and `/compare` land on that page through the included `404.html` fallback on GitHub Pages.
 
 Ambiguous mappings are listed in [REVIEW.md](REVIEW.md). 
 
