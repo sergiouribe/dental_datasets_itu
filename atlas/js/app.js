@@ -123,7 +123,7 @@
         const cur = map.get(c.id) || { country: c, datasets: 0, images: 0, unknownImages: 0 };
         cur.datasets += 1;
         if (d.imageCount == null) cur.unknownImages += 1;
-        else if (d.imageUnit === "images") cur.images += d.imageCount;
+        else if (d.imageUnit === "images" || d.imageUnit === "baseline images") cur.images += d.imageCount;
         map.set(c.id, cur);
       });
     });
@@ -136,7 +136,7 @@
     let known = 0;
     datasets.forEach((d) => {
       d.countries.forEach((c) => countries.add(c.iso));
-      if (d.imageCount != null && d.imageUnit === "images") {
+      if (d.imageCount != null && (d.imageUnit === "images" || d.imageUnit === "baseline images")) {
         images += d.imageCount;
         known += 1;
       } else if (d.imageCount != null) {
@@ -572,7 +572,7 @@
         <h2>Normalization</h2>
         <p>Filter labels group equivalent phrases, for example orthopantomogram and panoramic radiograph. A dataset may carry several modalities, areas, annotations, repositories, or formats. Clinical areas are derived from the recorded purpose and annotations. Where a 2024-study dataset clearly matches an area used in that paper, that area is included.</p>
         <h2>Counting</h2>
-        <p>A numeric count is taken only when the Markdown records one. Original images are preferred to augmented images. Alternate file versions of the same images are not added together. Frames, patches, teeth, and cases keep their recorded unit. If the text gives only a resolution, the count stays unknown. The 2024 paper’s image totals are not copied in to fill gaps.</p>
+        <p>A numeric count is taken only when the Markdown records one. Original images are preferred to augmented images. Alternate file versions of the same images are not added together. When a record separates a training set from an external validation set, the training count is used and the validation count is not added. Frames, patches, teeth, and cases keep their recorded unit. If the text gives only a resolution, the count stays unknown. The 2024 paper’s image totals are not copied in to fill gaps.</p>
         <h2>Countries and images</h2>
         <p>Each dataset is shown under every country named in the record. Global totals count the dataset once. On the image map, the dataset’s count is added in full to each listed country, because the Markdown does not split images by country. Datasets with unknown country are listed separately and are not drawn on the map.</p>
         <h2>Licences</h2>
@@ -662,7 +662,9 @@
     if (!url.pathname.startsWith(BASE) && url.pathname !== BASE.slice(0, -1)) return;
     if (/\.(md|csv|json|png|jpg)$/i.test(url.pathname)) return;
     e.preventDefault();
-    history.pushState({}, "", url.pathname + url.search);
+    let next = url.pathname + url.search;
+    if (a.id === "nav-compare" && state.compare.length) next = href("compare") + "?ids=" + state.compare.join(",");
+    history.pushState({}, "", next);
     render();
   });
 
