@@ -107,6 +107,25 @@ nav a[aria-current="page"], nav a:hover, .btn:hover { background: var(--wash); c
   cursor: pointer;
   text-align: left;
 }
+.dataset-title {
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+.dataset-title:hover,
+.dataset-title:focus-visible {
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
+.title-arrow { font-weight: 700; }
+.results-hint { margin: 0 0 0.7rem; color: var(--muted); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 0; }
+.btn-details, button.btn-details {
+  background: var(--teal-dark);
+  color: #fff;
+  border-color: var(--teal-dark);
+}
+.btn-details:hover, button.btn-details:hover { background: var(--ink); color: #fff; }
+.unknown-row { break-inside: avoid; margin: 0.25rem 0; }
 .dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -217,6 +236,12 @@ input[type="search"], select, input[type="text"] {
   border-radius: 14px;
   padding: 0.9rem 1rem;
   background: #fff;
+  cursor: pointer;
+}
+.result-card:hover,
+.result-card:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 8px 22px rgba(33, 145, 140, 0.18);
 }
 .result-card h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
 .result-card h3 a { color: var(--ink); text-decoration: none; }
