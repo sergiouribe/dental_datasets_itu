@@ -12,6 +12,7 @@ Baseline before this pass, from the parser on the previous `main`: 53 datasets; 
 | COde: Casangels Oro-dental Dataset | Added a LIST entry matching the existing TABLE row. | Existing TABLE row |
 | Multi-physician dental clinical dataset | Added a LIST entry matching the existing TABLE row. Figshare v3 description confirms 463 cases. | https://api.figshare.com/v2/articles/32219928 |
 | Dental caries in bitewing radiographs | Removed histopathology sentences that belonged to the oral-cancer histology entry. | Catalogue LIST notes |
+| Iraqi Dental CBCT Dataset (ID-CBCT) | Removed the TABLE row and LIST entry. The record has 7 CBCT examinations and no annotations, so it does not meet the inclusion criteria in the README. | Contributor entry from PR #11; Zenodo record not inspected |
 | 3DTeethSeg22, Panoramic-Paraguay, PhysioNet Multimodal | Annotator counts 50, 60, and 56 were the 2024 paper's female-percentage column, not annotator counts. Paraguay and 3DTeethSeg annotators are now Not specified. PhysioNet annotators are 13, as stated on the repository page. | https://pmc.ncbi.nlm.nih.gov/articles/PMC11633071/ Table 1; https://doi.org/10.17605/OSF.IO/A5PFE; https://physionet.org/content/multimodal-dental-dataset/1.0.0/ |
 
 ## Links and identifiers

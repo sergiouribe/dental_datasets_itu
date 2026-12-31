@@ -6,6 +6,19 @@ The public atlas is published at [https://sergiouribe.github.io/dental_datasets_
 
 We welcome contributions and feedback from the community. Please open an issue or submit a pull request if you have any suggestions or comments.
 
+## Inclusion criteria
+
+The catalogue lists datasets that support AI research in dental and oral imaging. A dataset enters the catalogue when it meets all of the following:
+
+1. **Dental or oral imaging.** The data are radiographs, CBCT, intraoral or extraoral photographs, scans or related images of the teeth, jaws or oral tissues.
+2. **Public access.** A download link or a documented access route exists. A data use agreement or an application is acceptable.
+3. **Labels or a stated AI task.** The dataset has annotations, diagnoses, masks, landmarks or another reference standard, or the authors release it for a named AI task. Raw images with no labels and no AI task are not listed.
+4. **Reported size.** The entry states the number of images or volumes. A dataset with fewer than 50 units needs a stated reason, for example paired or counterfactual images.
+5. **Source information.** The entry gives the source, modality, country, licence and annotators where the record states them. Mark any field that no source states as `Not specified`.
+6. **Citable record.** The dataset has a DOI, a repository record or a publication.
+
+Pull requests that do not meet these criteria are declined with a reason. A declined dataset can return after its authors add labels or documentation.
+
 **Note**: This repository is intended for _**collaborative**_ editing and review.
 
 ## Maintaining the atlas

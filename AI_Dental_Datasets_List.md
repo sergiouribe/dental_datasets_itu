@@ -60,7 +60,6 @@ This repository serves as a centralized database of datasets for artificial inte
 | AIRC-LABDEN: A multi-modal dataset for dental plaque diagnosis of patients with fixed labial orthodontic appliances | Mendeley Data, two parts | https://doi.org/10.17632/g8yhdvgjy2.3 ; https://doi.org/10.17632/xjs4bfgzj5.3 | 2026 | Vietnam | 10.1016/j.dib.2026.112833 (article); 10.17632/g8yhdvgjy2.3 and 10.17632/xjs4bfgzj5.3 (dataset parts) | VNU University of Medicine and Pharmacy and 108 Military Central Hospital, Hanoi; 148 orthodontic patients | Plaque localization and multimodal plaque assessment in patients with fixed labial appliances | Intraoral photographs with anonymized clinical records | Canon RP; Canon RF 100 mm f/2.8 L Macro lens; Godox MF12 flash; Dantech KD1 diffuser | CC BY 4.0 | Two dentists with at least five years of experience; YOLOv8-assisted proposals followed by expert verification | Bounding boxes for gingival, incisal, mesial, and distal regions around brackets; plaque presence/absence and tooth identifiers; linked clinical metadata | TXT labels; DOCX clinical records; JSON mapping; CSV split file; image extension requires verification | 10,450 images reported from 148 patients; processed resolution 5536 × 4160; augmentation described, so original-image count requires verification | patientxxxx.docx; teeth_position_mapping.json; Data_splits.csv |
 | DentUnity | GitHub | [DentUnity](https://github.com/Zangir/dentunity) | 2026 | UAE (authors); upstream sources undocumented | 10.48550/arXiv.2612.03671 | Two Kaggle community releases (panoramic annotation-tool export; intraoral photographs from “multiple hospitals and reputable dental websites”) | Multi-task dental AI training and evaluation (classification, detection, instance segmentation) with copy-lineage-clean splits | Intraoral photographs; panoramic radiographs | Not documented | Build kit (manifests, labels, splits): CC BY-NC 4.0; code: MIT; model weights: AGPL-3.0; images not distributed (upstream Kaggle terms apply) | Inherited from sources (not re-annotated); 78.2% of exact-duplicate detection groups carry conflicting boxes | Multi-label classification; bounding boxes; instance masks | YOLO trees; CSV manifests; sha256 content hashes (no original file names) | 10,456 distinct images (3,899 IO-CLS photographs, 1,373 IO-DET, 5,929 panoramic); 64,226 annotations; panoramic stored at 640 px long side; intraoral long side <1,024 px | Content-hash keyed; no original file names released |
 | ORAL CANCER DATASET (zaidpy) | Kaggle | [ORAL CANCER DATASET](https://www.kaggle.com/datasets/zaidpy/oral-cancer-dataset) | 2024 | Unknown | N/A | Not specified | Oral cancer detection using machine learning | Intraoral photograph | Not specified | Apache 2.0 | Not specified | Label | JPEG (.jpeg) | 950 images: 500 oral cancer and 450 non-cancer; resolution not specified | Oral Cancer/Oral Cancer Dataset/CANCER/001.jpeg; Oral cancer Dataset 2.0/OC Dataset kaggle new/NON CANCER/450.jpeg |
-| Iraqi Dental CBCT Dataset for Caries Assessment (ID-CBCT) | Zenodo | [ID-CBCT](https://doi.org/10.5281/zenodo.25786978) | 2026 | Iraq | 10.5281/zenodo.25786978 | Private dental clinic | Dental caries assessment | CBCT | Dentsply Sirona | Not specified | None (no annotations) | Unannotated raw CBCT scans | DICOM (.dcm), ZIP | 7 CBCT examinations | Abdullah_Ghazwan_20261230_0.zip |
 | Aariz | Figshare | [Aariz](https://doi.org/10.6084/m9.figshare.27986417.v1) | 2025 | Pakistan | 10.6084/m9.figshare.27986417.v1 (dataset); 10.1038/s41597-025-05542-3 (article, Scientific Data 2025;12:1336; PMID 40745164) | Archive of orthodontic patients at Islamic International Dental College, Riphah International University, Islamabad: 1,000 patients aged 12 to 62 years, selected from 3,500 radiographs | Cephalometric landmark detection and cervical vertebral maturation (CVM) stage classification | Lateral cephalometric radiographs | 7 devices: ART Plus (BLUEX), Veraviewepocs 2D (J. Morita), Smart3D (LargeV), ProMax 2D (Planmeca), ProMax with ProTouch (Planmeca), Hyperion X5 (Myray), Rotograph EVO (Villa) | Creative Commons license (CC BY); version not stated. The article states this license for the dataset and the ethics approval covers it; the Figshare record was not inspected | 2 junior orthodontists (5 years of experience) labelled; 2 senior orthodontists (7 to 10 years) reviewed; 2 expert orthodontists supervised | 29 landmarks (15 skeletal, 8 dental, 6 soft tissue) as point coordinates; CVM stage per image | Radiographs (format not stated); JSON annotations; CSV with device pixel size (mm/pixel); train, validation and test folders | 1,000 images; 0.089 to 1.139 mm/pixel across devices (as printed in the article); pixel dimensions not stated; 700 train, 150 validation, 150 test | Not specified (anonymous identifiers) |
 
 
@@ -1466,26 +1465,6 @@ This repository serves as a centralized database of datasets for artificial inte
 - **Images and Resolutions:** 463 adult cases; 443 paired panoramic radiographs; pixel dimensions not verified
 - **Example of File Names:** Not verified; individual filenames unavailable in retrieved sources
 - **Additional Notes:** Figshare version 3 description confirms 463 outpatient cases with paired panoramic radiographs. The v3 licence field was empty in the Figshare API response.
-### Iraqi Dental CBCT Dataset for Caries Assessment (ID-CBCT)
-
-- **Database:** Zenodo
-- **Dataset URL:** https://doi.org/10.5281/zenodo.25786978
-- **Year:** 2026
-- **Country:** Iraq
-- **DOI:** 10.5281/zenodo.25786978
-- **Source of Data Acquisition:** Private dental clinic
-- **Reason for Image Acquisition:** Dental caries assessment
-- **Imaging Modality:** Cone Beam Computed Tomography (CBCT)
-- **Equipment Detail:** Dentsply Sirona; exact model not reported
-- **License Type:** Not specified
-- **Annotators:** None (the record contains no annotations)
-- **Annotation Type:** Unannotated raw CBCT scans
-- **Files Formats:** DICOM (.dcm), ZIP archive
-- **Images and Resolutions:** 7 CBCT examinations; image resolution not reported
-- **Example of File Names:** Abdullah_Ghazwan_20261230_0.zip
-- **Additional Notes:**
-  - Seven unannotated CBCT examinations. Supervised training or benchmarking needs labels that the record does not provide
-  - Added from a contributor submission. Country, scanner make, licence and file name were not checked against the Zenodo record
 
 ### Aariz
 

@@ -4,8 +4,8 @@ This note lists what is still unresolved after the curation pass. Filled and cor
 
 ## Catalogue shape
 
-- TABLE has 53 rows and LIST has 53 entries. The duplicate COLLECT row and the shorter duplicate LIST entry were removed.
-- The atlas holds **53 datasets**.
+- TABLE has 54 rows and LIST has 54 entries. The duplicate COLLECT row and the shorter duplicate LIST entry were removed.
+- The atlas holds **54 datasets**.
 - COde and the multi-physician dataset now have LIST entries as well as TABLE rows.
 - CODE and COde remain separate datasets.
 
