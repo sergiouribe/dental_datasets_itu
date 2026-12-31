@@ -8,12 +8,12 @@ const markdown = fs.readFileSync(path.join(__dirname, "..", "AI_Dental_Datasets_
 const catalogue = parser.parseCatalogue(markdown);
 
 test("parses TABLE and LIST sections", () => {
-  assert.equal(catalogue.tableRowCount, 53);
-  assert.equal(catalogue.listEntryCount, 53);
+  assert.equal(catalogue.tableRowCount, 55);
+  assert.equal(catalogue.listEntryCount, 55);
 });
 
 test("reconciles to a deduplicated catalogue and keeps table-only rows", () => {
-  assert.equal(catalogue.datasetCount, 53);
+  assert.equal(catalogue.datasetCount, 55);
   const names = catalogue.datasets.map((d) => d.name.toLowerCase());
   assert.equal(names.filter((n) => n.startsWith("collect:")).length, 1);
   assert.ok(catalogue.datasets.some((d) => /casangels|cOde: casangels/i.test(d.name) || d.slug.includes("casangels")));
@@ -86,7 +86,7 @@ test("maps countries, including multi-country records, and leaves unknown unknow
   );
   const tk = catalogue.datasets.find((d) => /tk_tooth/i.test(d.name));
   assert.equal(tk.countryUnknown, true);
-  assert.equal(catalogue.countryCount, 28);
+  assert.equal(catalogue.countryCount, 29);
 });
 
 test("badges the 16 datasets from the 2024 study", () => {
@@ -109,7 +109,7 @@ test("a newly added Markdown entry appears automatically", () => {
   lines.splice(lastTable + 1, 0, extra.trim());
   const withTable = lines.join("\n");
   const next = parser.parseCatalogue(withTable);
-  assert.equal(next.datasetCount, 54);
+  assert.equal(next.datasetCount, 56);
   assert.ok(next.datasets.some((d) => d.name === "Example New Dataset" && d.imageCount === 120));
 });
 

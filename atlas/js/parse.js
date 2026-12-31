@@ -445,8 +445,9 @@
     if (/landmark|cephalometric/.test(s)) add("Landmarks");
     if (/pseudo/.test(s)) add("Pseudo-labels");
     if (/caption/.test(s)) add("Captions / text");
-    if (!out.length && !isUnknown(text) && !/^no$/.test(s)) add("Other / unspecified annotation");
-    if (/^no$/.test(s.trim()) || /unannotated|no annotation/.test(s)) add("None recorded");
+    const noneRecorded = /^no$/.test(s.trim()) || /unannotated|no annotation/.test(s);
+    if (!out.length && !isUnknown(text) && !/^no$/.test(s) && !noneRecorded) add("Other / unspecified annotation");
+    if (noneRecorded) add("None recorded");
     return out;
   }
 
