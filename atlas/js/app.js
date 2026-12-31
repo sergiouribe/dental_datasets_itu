@@ -366,8 +366,8 @@
   function datasetCard(d, compact) {
     const countries = d.countryUnknown ? "Unknown country" : d.countries.map((c) => c.name).join(", ");
     const count = d.imageCount == null ? "Image count unknown" : `${d.imageCount.toLocaleString()} ${d.imageUnit}`;
-    return `<article class="result-card">
-      <h3><button class="linkish" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button></h3>
+    return `<article class="result-card" data-card-open="${escapeHtml(d.slug)}">
+      <h3><button class="linkish dataset-title" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)} <span class="title-arrow" aria-hidden="true">›</span></button></h3>
       <div class="meta">
         <span>${escapeHtml(countries)}</span>
         <span>${d.year || "Year unknown"}</span>
@@ -376,7 +376,10 @@
         ${d.study2024 ? '<span class="badge">2024 study</span>' : ""}
       </div>
       ${compact ? "" : `<p>${escapeHtml((d.purpose || "").slice(0, 220))}</p>`}
-      <p><button class="btn" type="button" data-compare="${escapeHtml(d.slug)}">${state.compare.includes(d.slug) ? "Selected for comparison" : "Add to comparison"}</button></p>
+      <p class="card-actions">
+        <button class="btn btn-details" type="button" data-open="${escapeHtml(d.slug)}">View details</button>
+        <button class="btn" type="button" data-compare="${escapeHtml(d.slug)}">${state.compare.includes(d.slug) ? "Selected for comparison" : "Add to comparison"}</button>
+      </p>
     </article>`;
   }
 
@@ -442,7 +445,7 @@
             </div>
             <h3>Unknown country</h3>
             <div class="unknown-list">
-              ${unknown.map((d) => `<div><button class="linkish" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button></div>`).join("") || "<p>None in this view.</p>"}
+              ${unknown.map((d) => `<div class="unknown-row"><button class="linkish dataset-title" type="button" data-open="${escapeHtml(d.slug)}">${escapeHtml(d.name)}</button> <button class="btn btn-details" type="button" data-open="${escapeHtml(d.slug)}">View details</button></div>`).join("") || "<p>None in this view.</p>"}
             </div>
           </section>
           <div class="charts">
@@ -456,6 +459,7 @@
               <h2>Datasets</h2>
               <button class="btn btn-primary" type="button" id="show-compare">Compare selected (${state.compare.length})</button>
             </div>
+            <p class="results-hint">Select a dataset to see its full details.</p>
             <div class="results">${filtered.map((d) => datasetCard(d)).join("") || "<p>No datasets match these filters.</p>"}</div>
           </section>
           <section class="panel" id="compare">
@@ -491,6 +495,7 @@
       ${detailDialog()}`;
     bindFilters();
     bindCompareButtons();
+    bindCardOpen();
     bindEmail();
     syncJumpLinks();
     document.getElementById("metric-datasets").onclick = () => {
@@ -588,8 +593,11 @@
       <p><a href="${href("", currentRoute().params)}">← Atlas</a></p>
       <h1>${escapeHtml(name)}</h1>
       <p class="lede">${filtered.length} datasets in the current filter view. A multi-country dataset is listed here in full.</p>
+      <p class="results-hint">Select a dataset to see its full details.</p>
       <div class="results">${filtered.map((d) => datasetCard(d)).join("") || "<p>No datasets for this country in the current view.</p>"}</div>`;
     bindCompareButtons();
+    bindCardOpen();
+    bindOpenButtons();
   }
 
   function renderCompare() {
@@ -714,12 +722,25 @@
     </div>`;
   }
 
+  function openDataset(slug) {
+    state.openSlug = slug;
+    writeFilters(readFilters(currentRoute().params));
+    render();
+  }
+
+  function bindCardOpen() {
+    document.querySelectorAll("[data-card-open]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button, a")) return;
+        openDataset(card.getAttribute("data-card-open"));
+      });
+    });
+  }
+
   function bindOpenButtons() {
     document.querySelectorAll("[data-open]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.openSlug = btn.getAttribute("data-open");
-        writeFilters(readFilters(currentRoute().params));
-        render();
+        openDataset(btn.getAttribute("data-open"));
       });
     });
     const close = document.getElementById("close-detail");
